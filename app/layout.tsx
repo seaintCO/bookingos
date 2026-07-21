@@ -9,9 +9,12 @@ const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
 const mono = Geist_Mono({ variable: "--font-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: { default: "Booking OS by SEAINT Intelligence", template: "%s · Booking OS" },
+  metadataBase:new URL(process.env.NEXT_PUBLIC_APP_URL||"https://bookingos.seaintelligence.com"),
+  title: { default: "Booking OS · Contractor Booking and Office System", template: "%s · Booking OS" },
   description:
-    "The bilingual customer-acquisition and estimate-booking system built for modern contractors.",
+    "Run the customer journey with a bilingual contractor booking, qualification, estimating, and team workflow system.",
+  openGraph:{title:"Booking OS · Run the customer journey",description:"Try the interactive bilingual Booking OS contractor workflow and book a consultation.",type:"website",siteName:"Booking OS by SEAINT Intelligence"},
+  alternates:{canonical:"/",languages:{"en-US":"/?lang=en","es-US":"/?lang=es"}},
   other: { "codex-preview": "development" },
 };
 

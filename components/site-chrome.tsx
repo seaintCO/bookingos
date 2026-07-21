@@ -19,7 +19,7 @@ export function Header() {
   const {dictionary}=useLocale(); const t=dictionary.nav;
   const [open, setOpen] = useState(false);
   const links = [
-    [t.product, "/#product"], [t.packages, "/#packages"], [dictionary.nav.enterprise==='Empresarial'?"Oficina":"Office", "/office"],
+    [t.product, "/#sandbox"], [t.packages, "/packages"], [dictionary.nav.enterprise==='Empresarial'?"Oficina":"Office", "/office"],
     [t.marketplace, "/marketplace"], [t.enterprise, "/enterprise"],
   ];
   return (
@@ -44,13 +44,7 @@ export function Footer() {
   const {dictionary}=useLocale(); const t=dictionary.footer;
   return (
     <footer className="footer">
-      <div className="footer-grid">
-        <div><Brand showMark/><p>{t.intro}</p><span className="status"><i /> {t.status}</span></div>
-        <div><b>{t.product}</b><Link href="/packages/booking-page">Booking Page</Link><Link href="/packages/business-system">{dictionary.nav.enterprise==='Empresarial'?'Sistema Empresarial':'Business System'}</Link><Link href="/enterprise">Enterprise</Link></div>
-        <div><b>{t.explore}</b><Link href="/assessment">{t.assessment}</Link><Link href="/marketing">Marketplace</Link><a {...bookingLinkProps()} aria-label={t.call}>{t.call}</a></div>
-        <div><b>{t.legal}</b><Link href="/legal/privacy">{t.privacy}</Link><Link href="/legal/terms">{t.terms}</Link><Link href="/legal/cancellation">{t.cancellation}</Link></div>
-      </div>
-      <div className="footer-bottom"><span>© 2026 SEAINT Intelligence</span><span>NASH · MIA · NY</span></div>
+      <div className="footer-grid launch-footer-grid"><div><Brand/><p>{t.intro}</p></div><div><Link href="/packages">{dictionary.nav.packages}</Link><Link href="/office">{dictionary.nav.enterprise==='Empresarial'?'Oficina':'Office'}</Link><a {...bookingLinkProps()} aria-label={t.call}>{t.call}</a></div><div><Link href="/legal/privacy">{t.privacy}</Link><Link href="/legal/terms">{t.terms}</Link><Link href="/legal/cancellation">{t.cancellation}</Link></div></div><div className="footer-bottom"><span>© 2026 SEAINT Intelligence</span><span>Booking OS</span></div>
     </footer>
   );
 }
@@ -60,5 +54,5 @@ export function MobileDock() {
 }
 
 export function PageShell({ children }: { children: React.ReactNode }) {
-  return <><Header /><main>{children}</main><Footer /><MobileDock /></>;
+  return <><Header /><main>{children}</main><Footer /></>;
 }
