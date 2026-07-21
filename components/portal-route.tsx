@@ -1,0 +1,1 @@
+import {requireOrganization} from "@/lib/auth";import {PortalOffice} from "@/components/portal-office";export async function PortalRoute({module}:{module:string}){const{organization}=await requireOrganization();return <PortalOffice module={module} organization={organization.name}/>}

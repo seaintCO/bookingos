@@ -1,0 +1,3 @@
+"use server";
+import { revalidatePath } from "next/cache"; import { requireOrganization } from "@/lib/auth";
+export async function updateAutomations(formData:FormData){const {supabase,organization,membership}=await requireOrganization();if(!["owner","admin","manager"].includes(membership.role))return;await supabase.from("automation_settings").upsert({organization_id:organization.id,auto_task_new_lead:formData.get("auto_task_new_lead")==="on",new_lead_follow_up_hours:Number(formData.get("new_lead_follow_up_hours")||24),stale_lead_days:Number(formData.get("stale_lead_days")||3),require_call_outcome:formData.get("require_call_outcome")==="on"});revalidatePath("/app/automations");}
