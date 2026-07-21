@@ -34,7 +34,7 @@ export const assessmentQuestions:Record<Locale,Array<{q:string;options:string[]}
   {q:"Which languages do your customers need?",options:["English","Spanish","English and Spanish","I’m not sure"]},
   {q:"How many people handle new leads?",options:["Only me","2–3 people","4–10 people","More than 10"]},
   {q:"How often are customer calls missed?",options:["Rarely","Sometimes","Every week","Every day"]},
-  {q:"Which setup investment fits now?",options:["Around $500","Around $1,500","Custom investment","I need guidance"]},
+  {q:"Which setup investment fits now?",options:["Around $500","Around $2,000","Custom investment","I need guidance"]},
  ],
  es:[
   {q:"¿Cómo solicitan cotizaciones tus clientes hoy?",options:["Llamadas telefónicas","Mensajes en redes o WhatsApp","Un sitio web básico","No tenemos un sistema constante"]},
@@ -42,6 +42,6 @@ export const assessmentQuestions:Record<Locale,Array<{q:string;options:string[]}
   {q:"¿Qué idiomas necesitan tus clientes?",options:["Inglés","Español","Inglés y español","No estoy seguro"]},
   {q:"¿Cuántas personas atienden nuevos prospectos?",options:["Solo yo","2–3 personas","4–10 personas","Más de 10"]},
   {q:"¿Con qué frecuencia se pierden llamadas?",options:["Casi nunca","A veces","Cada semana","Todos los días"]},
-  {q:"¿Qué inversión inicial se ajusta ahora?",options:["Alrededor de $500","Alrededor de $1,500","Inversión personalizada","Necesito orientación"]},
+  {q:"¿Qué inversión inicial se ajusta ahora?",options:["Alrededor de $500","Alrededor de $2,000","Inversión personalizada","Necesito orientación"]},
  ]
 };

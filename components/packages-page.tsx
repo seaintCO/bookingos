@@ -38,7 +38,7 @@ const plans = {
     },
     {
       name: "Business System",
-      price: "$1,500 setup · $79/month",
+      price: "$2,000 setup · $79/month",
       credit:
         "Existing Booking System customers receive the $500 setup credit.",
       items: [
@@ -140,7 +140,7 @@ const plans = {
     },
     {
       name: "Sistema Empresarial",
-      price: "$1,500 de instalación · $79/mes",
+      price: "$2,000 de instalación · $79/mes",
       credit:
         "Los clientes del Sistema de Reservas reciben el crédito existente de $500.",
       items: [

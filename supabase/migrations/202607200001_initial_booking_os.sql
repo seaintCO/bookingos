@@ -63,7 +63,7 @@ insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) v
 create policy customer_asset_read on storage.objects for select using(bucket_id='customer-assets' and public.is_org_member((storage.foldername(name))[1]::uuid));
 create policy customer_asset_insert on storage.objects for insert with check(bucket_id='customer-assets' and public.is_org_member((storage.foldername(name))[1]::uuid));
 
-insert into public.packages(slug,name,setup_cents,monthly_cents) values ('booking-page','Booking Page',50000,2000),('business-system','Business System',150000,7900) on conflict(slug) do update set setup_cents=excluded.setup_cents,monthly_cents=excluded.monthly_cents;
+insert into public.packages(slug,name,setup_cents,monthly_cents) values ('booking-page','Booking Page',50000,2000),('business-system','Business System',200000,7900) on conflict(slug) do update set setup_cents=excluded.setup_cents,monthly_cents=excluded.monthly_cents;
 insert into public.site_templates(slug,name) values ('precision','Precision'),('editorial','Editorial'),('field-modern','Field Modern') on conflict(slug) do nothing;
 
 create function public.handle_new_user() returns trigger language plpgsql security definer set search_path='' as $$ begin insert into public.profiles(id,email,full_name) values(new.id,new.email,coalesce(new.raw_user_meta_data->>'full_name','')); return new; end $$;

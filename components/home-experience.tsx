@@ -11,16 +11,16 @@ export function HomeExperience() {
     <div className="launch-home">
       <section className="launch-intro section-shell">
         <div>
-          <span className="eyebrow">BOOKING OS · LIVE SANDBOX</span>
+          <span className="eyebrow">
+            {es ? "BOOKING OS · SISTEMA PARA CONTRATISTAS" : "BOOKING OS · BUILT FOR CONTRACTORS"}
+          </span>
           <h1>
-            {es
-              ? "Opera todo el recorrido del cliente."
-              : "Run the customer journey."}
+            {es ? "No pierdas otro prospecto." : "Never miss a lead."}
           </h1>
           <p>
             {es
-              ? "Prueba cómo Booking OS captura un prospecto, califica el proyecto, agenda una cotización y crea el trabajo para tu equipo."
-              : "Try how Booking OS captures a lead, qualifies the project, books an estimate, and creates the work for your team."}
+              ? "Booking OS captura, califica y agenda solicitudes de cotización, y después organiza el trabajo para todo tu equipo."
+              : "Booking OS captures, qualifies, and books estimate requests—then organizes the work for your entire team."}
           </p>
           <div>
             <BookingLink
@@ -32,6 +32,17 @@ export function HomeExperience() {
               {es ? "Ver paquetes" : "View packages"}
               <ArrowRight />
             </Link>
+          </div>
+          <div className="launch-outcomes" aria-label={es ? "Resultados del sistema" : "System outcomes"}>
+            {(es
+              ? ["Captura", "Califica", "Agenda", "Asigna"]
+              : ["Capture", "Qualify", "Book", "Assign"]
+            ).map((item, index) => (
+              <span key={item}>
+                <i>0{index + 1}</i>
+                {item}
+              </span>
+            ))}
           </div>
         </div>
       </section>

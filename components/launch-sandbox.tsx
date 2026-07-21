@@ -2,7 +2,6 @@
 import { useMemo, useState } from "react";
 import {
   ArrowRight,
-  Bot,
   CalendarDays,
   Camera,
   Check,
@@ -11,6 +10,7 @@ import {
   Plus,
   RotateCcw,
   Trash2,
+  Workflow,
 } from "lucide-react";
 import { useLocale } from "@/components/locale-provider";
 import { estimateTotals } from "@/lib/office-platform";
@@ -68,13 +68,13 @@ const initialTasks = (es: boolean): Task[] => [
 ];
 const labels = {
   en: {
-    demo: "Interactive demonstration — no information is sent.",
+    demo: "Live product preview — sample data stays in your browser.",
     steps: [
       "Lead",
       "Booking",
       "Project",
       "Tasks",
-      "Agents",
+      "Automations",
       "Estimate",
       "Activity",
     ],
@@ -119,18 +119,18 @@ const labels = {
     todo: "To do",
     progress: "In progress",
     done: "Done",
-    agent: "Agent",
+    agent: "Automation",
     agents: [
-      "Receptionist Agent",
-      "Qualification Agent",
-      "Booking Agent",
-      "Follow-Up Agent",
-      "Email Agent",
-      "Task Coordinator",
+      "Lead response",
+      "Project qualification",
+      "Estimate scheduling",
+      "Customer follow-up",
+      "Email draft",
+      "Task coordination",
     ],
     message: "Fictional customer message",
     messagePlaceholder: "I need help remodeling my bathroom next month.",
-    run: "Run deterministic agent",
+    run: "Run workflow",
     trigger: "Trigger received",
     reviewed: "Information reviewed",
     proposed: "Proposed action",
@@ -164,15 +164,16 @@ const labels = {
     required: "Complete all required lead fields and add a sample photo.",
     bookingRequired: "Select a date and time.",
     activity: "Activity history",
+    loadSample: "Load a sample lead",
   },
   es: {
-    demo: "Demostración interactiva — no se envía información.",
+    demo: "Vista del producto — los datos de muestra permanecen en tu navegador.",
     steps: [
       "Prospecto",
       "Agenda",
       "Proyecto",
       "Tareas",
-      "Agentes",
+      "Automatizaciones",
       "Cotización",
       "Actividad",
     ],
@@ -217,18 +218,18 @@ const labels = {
     todo: "Por hacer",
     progress: "En progreso",
     done: "Terminada",
-    agent: "Agente",
+    agent: "Automatización",
     agents: [
-      "Agente Recepcionista",
-      "Agente de Calificación",
-      "Agente de Reservas",
-      "Agente de Seguimiento",
-      "Agente de Email",
-      "Coordinador de Tareas",
+      "Respuesta a prospectos",
+      "Calificación del proyecto",
+      "Agenda de cotización",
+      "Seguimiento al cliente",
+      "Borrador de email",
+      "Coordinación de tareas",
     ],
     message: "Mensaje ficticio del cliente",
     messagePlaceholder: "Necesito ayuda para remodelar mi baño el próximo mes.",
-    run: "Ejecutar agente determinístico",
+    run: "Ejecutar flujo",
     trigger: "Activador recibido",
     reviewed: "Información revisada",
     proposed: "Acción propuesta",
@@ -262,6 +263,7 @@ const labels = {
     required: "Completa los campos requeridos y agrega una foto de muestra.",
     bookingRequired: "Selecciona una fecha y un horario.",
     activity: "Historial de actividad",
+    loadSample: "Cargar prospecto de muestra",
   },
 } as const;
 
@@ -387,6 +389,19 @@ export function LaunchSandbox() {
       `${t.agents[agent]} preparó un borrador`,
     );
   };
+  const loadSample = () => {
+    setService(t.services[1]);
+    setLocation(t.locations[0]);
+    setTimeline(t.timelines[0]);
+    setBudget(t.budgets[1]);
+    setDetails(
+      es
+        ? "Remodelar baño principal, reemplazar azulejo y actualizar la regadera."
+        : "Remodel the primary bathroom, replace tile, and update the shower.",
+    );
+    setPhotos([1, 2, 3]);
+    setError("");
+  };
   return (
     <section className="launch-sandbox" id="sandbox">
       <header className="launch-sandbox-head">
@@ -433,6 +448,10 @@ export function LaunchSandbox() {
           {step === 0 && (
             <>
               <Heading n="01" title={t.steps[0]} />
+              <div className="launch-sample-bar">
+                <span>{es ? "¿Quieres probar el sistema rápido?" : "Want to see the system work quickly?"}</span>
+                <button onClick={loadSample}>{t.loadSample}</button>
+              </div>
               <div className="launch-form-grid">
                 <Field label={t.service}>
                   <select
@@ -696,7 +715,7 @@ export function LaunchSandbox() {
                       }}
                       key={name}
                     >
-                      <Bot />
+                      <Workflow />
                       {name}
                     </button>
                   ))}
@@ -710,7 +729,7 @@ export function LaunchSandbox() {
                     />
                   </Field>
                   <button className="launch-primary" onClick={runAgent}>
-                    <Bot />
+                    <Workflow />
                     {t.run}
                   </button>
                   {agentRan && (

@@ -21,7 +21,7 @@ export const packages = {
     slug: "business-system",
     eyebrow: "Complete digital infrastructure",
     name: "Business System",
-    setup: "$1,500",
+    setup: "$2,000",
     monthly: "$79/month",
     summary: "A complete bilingual business presence with a premium site, booking system, local search foundation, and Google setup.",
     features: [

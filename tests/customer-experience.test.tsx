@@ -213,7 +213,7 @@ test("homepage is consultation-first with no checkout destination", async () => 
   tree.unmount();
 });
 
-test("full launch sandbox qualifies, books, creates work, runs an agent, estimates, translates, and resets", async () => {
+test("full launch sandbox qualifies, books, creates work, runs a workflow, estimates, translates, and resets", async () => {
   store.clear();
   let tree!: ReturnType<typeof create>;
   await act(() => {
@@ -287,7 +287,7 @@ test("full launch sandbox qualifies, books, creates work, runs an agent, estimat
     }),
   );
   await act(() =>
-    button(tree.root, "Ejecutar agente determinístico").props.onClick(),
+    button(tree.root, "Ejecutar flujo").props.onClick(),
   );
   assert.match(
     textOf(tree.root),
@@ -315,6 +315,7 @@ test("all package sales actions use Calendly and Autonomous Office has custom pr
   assert.equal(links.length, 3);
   assert.ok(links.every((node) => node.props.href === siteConfig.bookingUrl));
   assert.match(textOf(tree.root), /Autonomous OfficeCustom pricing/);
+  assert.match(textOf(tree.root), /Business System\$2,000 setup/);
   assert.doesNotMatch(
     textOf(tree.root),
     /Checkout|Buy now|Purchase|Subscribe/i,
