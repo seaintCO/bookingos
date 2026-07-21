@@ -160,7 +160,7 @@ test("booking sandbox validation translates and progress survives locale switchi
   tree.unmount();
 });
 
-test("mobile navigation opens, exposes locale controls, and closes on navigation", async () => {
+test("mobile header exposes locale controls without opening navigation and closes on navigation", async () => {
   store.clear();
   let tree!: ReturnType<typeof create>;
   await act(() => {
@@ -170,14 +170,19 @@ test("mobile navigation opens, exposes locale controls, and closes on navigation
       </LocaleProvider>,
     );
   });
+  assert.equal(
+    tree.root.findAllByProps({ className: "language-toggle header-language" }).length,
+    1,
+  );
   const menu = tree.root.findByProps({ "aria-label": "Toggle menu" });
   await act(() => menu.props.onClick());
   assert.equal(tree.root.findByType("nav").props.className, "nav-links open");
   assert.equal(
     tree.root.findAllByProps({ className: "language-toggle mobile-language" })
       .length,
-    1,
+    0,
   );
+  assert.equal(textOf(tree.root.findByType("nav").findAllByType("a")[0]), "Home");
   const firstLink = tree.root.findByType("nav").findAllByType("a")[0];
   await act(() =>
     firstLink.props.onClick({
@@ -316,6 +321,11 @@ test("all package sales actions use Calendly and Autonomous Office has custom pr
   assert.ok(links.every((node) => node.props.href === siteConfig.bookingUrl));
   assert.match(textOf(tree.root), /Autonomous OfficeCustom pricing/);
   assert.match(textOf(tree.root), /Business System\$2,000 setup/);
+  assert.match(textOf(tree.root), /Give every referral and social visitor/);
+  await act(() =>
+    tree.root.findAllByProps({ "aria-label": "Next benefit" })[0].props.onClick(),
+  );
+  assert.match(textOf(tree.root), /Collect the job details you normally have to chase down/);
   assert.doesNotMatch(
     textOf(tree.root),
     /Checkout|Buy now|Purchase|Subscribe/i,

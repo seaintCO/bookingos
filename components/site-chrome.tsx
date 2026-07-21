@@ -19,7 +19,7 @@ export function Header() {
   const {dictionary}=useLocale(); const t=dictionary.nav;
   const [open, setOpen] = useState(false);
   const links = [
-    [t.product, "/#sandbox"], [t.packages, "/packages"], [dictionary.nav.enterprise==='Empresarial'?"Oficina":"Office", "/office"],
+    [t.product, "/"], [t.packages, "/packages"], [dictionary.nav.enterprise==='Empresarial'?"Oficina":"Office", "/office"],
     [t.marketplace, "/marketplace"], [t.enterprise, "/enterprise"],
   ];
   return (
@@ -28,8 +28,8 @@ export function Header() {
         <Brand />
         <nav className={open ? "nav-links open" : "nav-links"}>
           {links.map(([label, href]) => <Link key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>)}
-          <LanguageToggle className="mobile-language"/>
         </nav>
+        <LanguageToggle className="header-language"/>
         <div className="nav-actions">
           <LanguageToggle/>
           <BookingLink className="premium-cta-compact" ariaLabel={t.call}>{t.call}</BookingLink>

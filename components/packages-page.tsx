@@ -1,5 +1,6 @@
 "use client";
-import { Check, Plug, ShieldCheck, UserRound } from "lucide-react";
+import { useState } from "react";
+import { Check, ChevronLeft, ChevronRight, Plug, ShieldCheck, UserRound } from "lucide-react";
 import { useLocale } from "@/components/locale-provider";
 import { BookingLink } from "@/components/ui/premium-cta";
 const plans = {
@@ -17,6 +18,17 @@ const plans = {
         "Automatic project record",
         "Basic follow-up draft",
         "English/Spanish customer experience",
+      ],
+      benefits: [
+        "Give every referral and social visitor one clear place to request an estimate.",
+        "Collect the job details you normally have to chase down by phone.",
+        "See the project before driving out, so you can prepare and qualify it faster.",
+        "Separate serious opportunities from incomplete requests before they reach your calendar.",
+        "Let qualified customers choose an available time without back-and-forth messages.",
+        "Know when a new opportunity arrives so follow-up starts sooner.",
+        "Keep the customer, project details, photos, and appointment together automatically.",
+        "Start follow-up with a prepared message instead of writing every response from scratch.",
+        "Serve English- and Spanish-speaking customers through the same professional flow.",
       ],
       cta: "Discuss this package",
       sections: [
@@ -51,6 +63,17 @@ const plans = {
         "Construction calculators",
         "Follow-up workflows",
         "Google/local-search foundation",
+      ],
+      benefits: [
+        "Keep the complete lead-capture foundation while adding the tools needed to run the work.",
+        "Show services, projects, trust signals, and booking in one established digital presence.",
+        "Turn booked work into visible next steps instead of relying on texts and memory.",
+        "Give each employee clear ownership of the work assigned to them.",
+        "Keep notes, status, assignments, and customer context organized by project.",
+        "Build consistent customer estimates from your services and costs.",
+        "Calculate common construction quantities without jumping between disconnected tools.",
+        "Create repeatable follow-up steps so opportunities do not quietly disappear.",
+        "Build the technical foundation that helps nearby customers find and trust your company.",
       ],
       cta: "Discuss this package",
       sections: [
@@ -89,6 +112,19 @@ const plans = {
         "Multiple teams or locations",
         "Phone reception only with a supported telephony provider",
       ],
+      benefits: [
+        "Start with the full Business System and expand it around your real operating process.",
+        "Configure specialized assistants around defined jobs, tools, and approval limits.",
+        "Connect a supported inbox so approved workflows can prepare and organize responses.",
+        "Coordinate availability and appointment activity through a supported calendar connection.",
+        "Route next steps across people and projects with fewer manual handoffs.",
+        "Keep important external actions under owner or manager approval.",
+        "Standardize how project information becomes an estimate for review.",
+        "Connect measured scope to estimating when the required takeoff tools are configured.",
+        "Design repeatable workflows around the way your company actually operates.",
+        "Coordinate separate crews, markets, or branches from one operating layer.",
+        "Add call handling only after a compatible phone provider and business rules are connected.",
+      ],
       cta: "Configure my office",
       sections: [
         [
@@ -123,6 +159,17 @@ const plans = {
         "Borrador básico de seguimiento",
         "Experiencia para clientes en inglés/español",
       ],
+      benefits: [
+        "Dale a cada recomendación y visita de redes un lugar claro para solicitar una cotización.",
+        "Recibe los detalles que normalmente tienes que perseguir por teléfono.",
+        "Mira el proyecto antes de manejar al sitio para prepararte y calificarlo más rápido.",
+        "Separa oportunidades serias de solicitudes incompletas antes de llenar tu calendario.",
+        "Permite que clientes calificados elijan un horario sin tantos mensajes de ida y vuelta.",
+        "Entérate cuando llega una oportunidad para comenzar el seguimiento más rápido.",
+        "Mantén cliente, detalles, fotos y cita juntos automáticamente.",
+        "Comienza el seguimiento con un mensaje preparado en vez de escribir todo desde cero.",
+        "Atiende clientes en inglés y español dentro del mismo flujo profesional.",
+      ],
       cta: "Hablar sobre este paquete",
       sections: [
         ["Incluido inmediatamente", "Flujo de reservas y experiencia bilingüe"],
@@ -153,6 +200,17 @@ const plans = {
         "Calculadoras de construcción",
         "Flujos de seguimiento",
         "Base de búsqueda local/Google",
+      ],
+      benefits: [
+        "Conserva toda la captación de prospectos y agrega las herramientas para operar el trabajo.",
+        "Presenta servicios, proyectos, confianza y reservas en una presencia digital establecida.",
+        "Convierte el trabajo reservado en próximos pasos visibles, no mensajes y memoria.",
+        "Dale a cada empleado responsabilidad clara sobre el trabajo asignado.",
+        "Organiza notas, estado, asignaciones y contexto del cliente por proyecto.",
+        "Crea cotizaciones consistentes usando tus servicios y costos.",
+        "Calcula cantidades comunes de construcción sin cambiar entre herramientas desconectadas.",
+        "Crea pasos repetibles para que las oportunidades no desaparezcan sin seguimiento.",
+        "Construye la base técnica para que clientes cercanos encuentren y confíen en tu empresa.",
       ],
       cta: "Hablar sobre este paquete",
       sections: [
@@ -185,6 +243,19 @@ const plans = {
         "Varios equipos o ubicaciones",
         "Recepción telefónica solo con proveedor compatible",
       ],
+      benefits: [
+        "Comienza con el Sistema Empresarial completo y expándelo según tu operación real.",
+        "Configura asistentes especializados con funciones, herramientas y límites definidos.",
+        "Conecta un buzón compatible para preparar y organizar respuestas aprobadas.",
+        "Coordina disponibilidad y citas mediante una conexión de calendario compatible.",
+        "Distribuye próximos pasos entre personas y proyectos con menos trabajo manual.",
+        "Mantén acciones externas importantes bajo aprobación del dueño o gerente.",
+        "Estandariza cómo la información del proyecto se convierte en una cotización revisable.",
+        "Conecta el alcance medido con estimación cuando se configuren las herramientas necesarias.",
+        "Diseña flujos repetibles alrededor de cómo opera realmente tu empresa.",
+        "Coordina diferentes equipos, mercados o sucursales desde una sola plataforma.",
+        "Agrega atención de llamadas después de conectar telefonía compatible y definir reglas.",
+      ],
       cta: "Configurar mi oficina",
       sections: [
         [
@@ -208,6 +279,63 @@ const plans = {
     },
   ],
 } as const;
+
+type Plan = (typeof plans)[keyof typeof plans][number];
+
+function PackageCard({ plan, index, es }: { plan: Plan; index: number; es: boolean }) {
+  const [feature, setFeature] = useState(0);
+  const total = plan.items.length;
+  const previous = () => setFeature((current) => (current - 1 + total) % total);
+  const next = () => setFeature((current) => (current + 1) % total);
+
+  return (
+    <article className={index === 1 ? "featured" : ""}>
+      <span className="demo-label">0{index + 1}</span>
+      <h2>{plan.name}</h2>
+      <strong>{plan.price}</strong>
+      {"credit" in plan && <p className="package-credit">{plan.credit}</p>}
+      <div className="package-feature-tour" aria-live="polite">
+        <div className="package-tour-head">
+          <span>{es ? "INCLUIDO EN TU SISTEMA" : "INCLUDED IN YOUR SYSTEM"}</span>
+          <b>{feature + 1} / {total}</b>
+        </div>
+        <div className="package-tour-content">
+          <Check aria-hidden="true" />
+          <div>
+            <h3>{plan.items[feature]}</h3>
+            <p>{plan.benefits[feature]}</p>
+          </div>
+        </div>
+        <div className="package-tour-controls">
+          <button onClick={previous} aria-label={es ? "Beneficio anterior" : "Previous benefit"}><ChevronLeft /></button>
+          <div aria-label={es ? "Elegir beneficio" : "Choose benefit"}>
+            {plan.items.map((item, itemIndex) => (
+              <button
+                key={item}
+                className={itemIndex === feature ? "active" : ""}
+                onClick={() => setFeature(itemIndex)}
+                aria-label={`${itemIndex + 1}: ${item}`}
+                aria-pressed={itemIndex === feature}
+              />
+            ))}
+          </div>
+          <button onClick={next} aria-label={es ? "Siguiente beneficio" : "Next benefit"}><ChevronRight /></button>
+        </div>
+      </div>
+      <details className="package-details">
+        <summary>{es ? "Cómo se implementa" : "How implementation works"}</summary>
+        <div className="package-boundaries">
+          {plan.sections.map(([title, body], i) => {
+            const Icon = i === 0 ? Check : i === 1 ? UserRound : i === 2 ? Plug : ShieldCheck;
+            return <div key={title}><Icon /><span><b>{title}</b><small>{body}</small></span></div>;
+          })}
+        </div>
+      </details>
+      <BookingLink ariaLabel={plan.cta}>{plan.cta}</BookingLink>
+    </article>
+  );
+}
+
 export function PackagesPage() {
   const { locale } = useLocale();
   const es = locale === "es";
@@ -230,44 +358,7 @@ export function PackagesPage() {
       </section>
       <section className="package-consult-grid section-shell">
         {plans[locale].map((plan, index) => (
-          <article className={index === 1 ? "featured" : ""} key={plan.name}>
-            <span className="demo-label">0{index + 1}</span>
-            <h2>{plan.name}</h2>
-            <strong>{plan.price}</strong>
-            {"credit" in plan && (
-              <p className="package-credit">{plan.credit}</p>
-            )}
-            <ul>
-              {plan.items.map((item) => (
-                <li key={item}>
-                  <Check />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <div className="package-boundaries">
-              {plan.sections.map(([title, body], i) => {
-                const Icon =
-                  i === 0
-                    ? Check
-                    : i === 1
-                      ? UserRound
-                      : i === 2
-                        ? Plug
-                        : ShieldCheck;
-                return (
-                  <div key={title}>
-                    <Icon />
-                    <span>
-                      <b>{title}</b>
-                      <small>{body}</small>
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-            <BookingLink ariaLabel={plan.cta}>{plan.cta}</BookingLink>
-          </article>
+          <PackageCard plan={plan} index={index} es={es} key={plan.name} />
         ))}
       </section>
     </main>
