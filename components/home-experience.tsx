@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { useLocale } from "@/components/locale-provider";
 import { BookingLink } from "@/components/ui/premium-cta";
 import { LaunchSandbox } from "@/components/launch-sandbox";
+import { IalmaHomeSection } from "@/components/ialma-experience";
 export function HomeExperience() {
   const { locale } = useLocale();
   const es = locale === "es";
@@ -49,6 +50,7 @@ export function HomeExperience() {
       <div className="section-shell launch-sandbox-wrap">
         <LaunchSandbox />
       </div>
+      <IalmaHomeSection />
       <aside className="launch-persistent-cta">
         <span>
           {es

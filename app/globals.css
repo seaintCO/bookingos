@@ -256,3 +256,111 @@
   .package-tour-controls{min-height:58px}
   .package-tour-controls>button{width:42px;height:42px}
 }
+
+/* iALMA intelligence add-on */
+.ialma-home{margin-top:110px;padding:115px 0;background:#071013;color:#f3f7f5}
+.ialma-home-grid{display:grid;grid-template-columns:.76fr 1.24fr;gap:75px;align-items:center}
+.ialma-home-copy h2,.ialma-systems-heading h2{margin:18px 0;font-size:clamp(44px,5.4vw,76px);line-height:.94;letter-spacing:-.065em}
+.ialma-home-copy>p,.ialma-systems-heading>p{max-width:600px;color:#94a29c;font-size:15px;line-height:1.7}
+.ialma-home-actions{display:flex;gap:10px;margin-top:28px}
+.ialma-home-copy>small{display:block;max-width:520px;margin-top:18px;color:#6f8078;font-size:8px;line-height:1.6}
+.ialma-console{overflow:hidden;border:1px solid #2b3a40;border-radius:14px;background:#091216;color:#f3f7f5;box-shadow:0 32px 80px rgba(0,0,0,.28)}
+.ialma-console>header{min-height:68px;padding:12px 17px;border-bottom:1px solid #26363c;display:flex;align-items:center;justify-content:space-between}
+.ialma-identity{display:flex;align-items:center;gap:11px}
+.ialma-identity b,.ialma-identity small{display:block}
+.ialma-identity b{font-size:12px;letter-spacing:.08em}
+.ialma-identity small{margin-top:4px;color:#687a73;font:6px var(--mono);letter-spacing:.12em}
+.ialma-orb{position:relative;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d8fff0 0 4%,#4be7a3 17%,#167b58 42%,#071610 70%);box-shadow:0 0 28px rgba(70,229,162,.28);display:block}
+.ialma-orb:before,.ialma-orb:after,.ialma-orb i{content:"";position:absolute;inset:-5px;border:1px solid rgba(83,231,169,.2);border-radius:50%}
+.ialma-orb:after{inset:-10px;border-color:rgba(83,231,169,.1)}
+.ialma-orb i:first-child{inset:6px 16px 6px 7px;border:0;background:rgba(255,255,255,.42);filter:blur(4px)}
+.ialma-status{display:flex;align-items:center;gap:7px;color:#7d9088;font:7px var(--mono)}
+.ialma-status i{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.ialma-console-grid{display:grid;grid-template-columns:150px 1fr;min-height:410px}
+.ialma-console-grid>nav{padding:10px;border-right:1px solid #26363c;background:#0b1519}
+.ialma-console-grid>nav button{width:100%;min-height:52px;padding:0 10px;border:0;border-left:2px solid transparent;background:transparent;color:#6f817a;display:flex;align-items:center;gap:9px;text-align:left;font-size:8px}
+.ialma-console-grid>nav button svg{width:14px}
+.ialma-console-grid>nav button.active{border-color:var(--accent);background:#11231b;color:#eaf6f0}
+.ialma-console-grid>section{min-width:0;padding:28px;background:radial-gradient(circle at 85% 0,rgba(55,221,153,.09),transparent 38%),#0c161a}
+.ialma-console-grid h3{margin:9px 0 4px;font-size:27px;letter-spacing:-.045em}
+.ialma-console-grid section>p{margin:0;color:#82938c;font-size:9px}
+.ialma-console blockquote{margin:23px 0;padding:15px;border:1px solid #2b3b41;border-radius:8px;background:#0a1317;color:#bbc8c3;font-size:10px;line-height:1.6}
+.ialma-run{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.ialma-run span{min-height:74px;padding:11px;border:1px solid #29393f;border-radius:7px;color:#70817b;display:flex;flex-direction:column;gap:12px;font-size:8px;line-height:1.35}
+.ialma-run span i,.ialma-run span svg{width:17px;height:17px;border:1px solid #3b4a4f;border-radius:50%;padding:3px;font:6px var(--mono);display:grid;place-items:center}
+.ialma-run span.ready{border-color:#49645a;color:#a9bab3}
+.ialma-run span.complete{border-color:#2c694f;background:#0e2118;color:#d9f8e9}
+.ialma-run span.complete svg{border-color:var(--accent);color:var(--accent)}
+.ialma-controls{display:flex;align-items:center;gap:8px;margin-top:17px}
+.ialma-controls .launch-primary:disabled{cursor:default;opacity:.78}
+.ialma-disclosure{display:flex;align-items:center;gap:6px;margin-top:16px;color:#687a73;font-size:7px;line-height:1.5}
+.ialma-disclosure svg{width:13px;flex:none;color:#77a28e}
+.ialma-console.compact .ialma-console-grid{min-height:390px}
+.ialma-page{background:var(--paper)}
+.ialma-hero{display:grid;grid-template-columns:1.25fr .75fr;gap:70px;align-items:center}
+.ialma-hero-mark{min-height:360px;border:1px solid #d0dbd5;border-radius:50% 50% 45% 55%;background:radial-gradient(circle,#fafffc,#e7f0eb);display:flex;align-items:center;justify-content:center;flex-direction:column}
+.ialma-hero-mark .ialma-orb{width:92px;height:92px;margin-bottom:28px;box-shadow:0 0 80px rgba(70,229,162,.36)}
+.ialma-hero-mark b{font-size:30px;letter-spacing:.12em}
+.ialma-hero-mark small{margin-top:8px;color:#738179;font:7px var(--mono);letter-spacing:.17em}
+.ialma-demo-section{padding:45px 0 120px}
+.ialma-demo-section .section-heading{margin-bottom:38px}
+.ialma-demo-section .section-heading h2{max-width:850px;margin:17px 0;font-size:clamp(45px,5.5vw,75px);line-height:.96;letter-spacing:-.065em}
+.ialma-demo-section .section-heading p{color:#6b7871}
+.ialma-systems{padding:120px 0;background:#071013;color:#f3f7f5}
+.ialma-systems>.section-shell{display:grid;grid-template-columns:.8fr 1.2fr;gap:75px}
+.ialma-system-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #293a33;border-left:1px solid #293a33}
+.ialma-system-grid article{min-height:240px;padding:25px;border-right:1px solid #293a33;border-bottom:1px solid #293a33;background:#0a1410}
+.ialma-system-grid article>span{float:right;color:#53675e;font:7px var(--mono)}
+.ialma-system-grid svg{color:var(--accent)}
+.ialma-system-grid h3{margin:55px 0 10px;font-size:18px}
+.ialma-system-grid p{color:#829089;font-size:10px;line-height:1.65}
+.ialma-consult{grid-column:1/-1;padding:22px;border:1px solid #2c4137;background:#0d1b15;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.ialma-consult>div{display:flex;align-items:center;gap:13px}
+.ialma-consult>div>svg{color:var(--accent)}
+.ialma-consult span b,.ialma-consult span small{display:block}
+.ialma-consult span small{margin-top:6px;color:#7c8d85;font-size:8px}
+.package-addons{padding:25px 0 120px}
+.package-addons .section-heading{margin-bottom:35px}
+.package-addons .section-heading h2{max-width:800px;margin:17px 0;font-size:clamp(42px,5vw,68px);line-height:.96;letter-spacing:-.06em}
+.package-addon-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #d1dcd6;border-left:1px solid #d1dcd6}
+.package-addon-grid article{min-height:310px;padding:30px;border-right:1px solid #d1dcd6;border-bottom:1px solid #d1dcd6;background:white;display:flex;align-items:flex-start;flex-direction:column}
+.package-addon-grid article>svg{margin-top:35px;color:var(--accent-2)}
+.package-addon-grid h3{margin:18px 0 8px;font-size:30px;letter-spacing:-.045em}
+.package-addon-grid p{max-width:540px;color:#6a7871;font-size:11px;line-height:1.65}
+.package-addon-grid article>a{margin-top:auto;display:flex;align-items:center;gap:7px;color:#14271e;font-size:10px;font-weight:700}
+.package-addon-grid article>a svg{width:14px}
+.package-addon-grid .premium-cta{align-self:flex-start}
+
+@media(max-width:1050px){
+  .ialma-home-grid,.ialma-systems>.section-shell{grid-template-columns:1fr}
+  .ialma-hero{grid-template-columns:1fr .55fr;gap:35px}
+  .ialma-run{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+  .ialma-home{margin-top:70px;padding:80px 0}
+  .ialma-home-grid{gap:45px}
+  .ialma-home-copy h2,.ialma-systems-heading h2{font-size:43px}
+  .ialma-home-actions{align-items:stretch;flex-direction:column}
+  .ialma-home-actions>*{width:100%;justify-content:center}
+  .ialma-console>header{min-height:64px}
+  .ialma-console-grid{display:block;min-height:0}
+  .ialma-console-grid>nav{display:flex;overflow:auto;border:0;border-bottom:1px solid #26363c}
+  .ialma-console-grid>nav button{min-width:125px;min-height:50px}
+  .ialma-console-grid>section{padding:22px 14px}
+  .ialma-run{grid-template-columns:1fr 1fr}
+  .ialma-run span{min-height:82px}
+  .ialma-controls{align-items:stretch;flex-direction:column}
+  .ialma-controls>*{width:100%;justify-content:center}
+  .ialma-hero{display:block;padding-top:70px}
+  .ialma-hero h1{font-size:49px}
+  .ialma-hero-mark{min-height:280px;margin-top:45px}
+  .ialma-demo-section{padding-bottom:80px}
+  .ialma-demo-section .section-heading h2{font-size:43px}
+  .ialma-systems{padding:85px 0}
+  .ialma-system-grid,.package-addon-grid{grid-template-columns:1fr}
+  .ialma-system-grid article{min-height:210px}
+  .ialma-consult{align-items:stretch;flex-direction:column}
+  .ialma-consult .premium-cta{width:100%}
+  .package-addons{padding-bottom:90px}
+  .package-addon-grid article{min-height:270px}
+}

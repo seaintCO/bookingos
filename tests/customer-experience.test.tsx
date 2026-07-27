@@ -15,6 +15,7 @@ import { PremiumCTA } from "../components/ui/premium-cta";
 import { siteConfig } from "../lib/site-config";
 import { LaunchSandbox } from "../components/launch-sandbox";
 import { PackagesPage } from "../components/packages-page";
+import { IalmaPage } from "../components/ialma-experience";
 
 const store = new Map<string, string>();
 Object.assign(globalThis, {
@@ -317,8 +318,9 @@ test("all package sales actions use Calendly and Autonomous Office has custom pr
     );
   });
   const links = tree.root.findAllByType("a");
-  assert.equal(links.length, 3);
-  assert.ok(links.every((node) => node.props.href === siteConfig.bookingUrl));
+  const consultationLinks = links.filter((node) => node.props.href === siteConfig.bookingUrl);
+  assert.equal(consultationLinks.length, 4);
+  assert.ok(links.some((node) => node.props.href === "/ialma"));
   assert.match(textOf(tree.root), /Autonomous OfficeCustom pricing/);
   assert.match(textOf(tree.root), /Business System\$2,000 setup/);
   assert.match(textOf(tree.root), /Give every referral and social visitor/);
@@ -330,6 +332,29 @@ test("all package sales actions use Calendly and Autonomous Office has custom pr
     textOf(tree.root),
     /Checkout|Buy now|Purchase|Subscribe/i,
   );
+  tree.unmount();
+});
+
+test("iALMA explains the add-on, runs safely, and translates without leaving Booking OS", async () => {
+  store.clear();
+  let tree!: ReturnType<typeof create>;
+  await act(() => {
+    tree = create(
+      <LocaleProvider initialLocale="en">
+        <LanguageToggle />
+        <IalmaPage />
+      </LocaleProvider>,
+    );
+  });
+  assert.match(textOf(tree.root), /intelligent office that works beside your team/i);
+  assert.match(textOf(tree.root), /Custom systems/i);
+  await act(() => button(tree.root, "Run demonstration").props.onClick());
+  assert.match(textOf(tree.root), /Workflow prepared/);
+  assert.match(textOf(tree.root), /No calls, emails, messages, or calendar changes are sent/);
+  await act(() => button(tree.root, "ES").props.onClick());
+  assert.match(textOf(tree.root), /oficina inteligente que trabaja junto a tu equipo/i);
+  assert.match(textOf(tree.root), /No se envían llamadas, emails, mensajes ni cambios de calendario/);
+  assert.ok(tree.root.findAllByType("a").some((node) => node.props.href === siteConfig.bookingUrl));
   tree.unmount();
 });
 

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Check, ChevronLeft, ChevronRight, Plug, ShieldCheck, UserRound } from "lucide-react";
 import { useLocale } from "@/components/locale-provider";
 import { BookingLink } from "@/components/ui/premium-cta";
+import { PackageAddonsSection } from "@/components/ialma-experience";
 const plans = {
   en: [
     {
@@ -361,6 +362,7 @@ export function PackagesPage() {
           <PackageCard plan={plan} index={index} es={es} key={plan.name} />
         ))}
       </section>
+      <PackageAddonsSection />
     </main>
   );
 }

@@ -20,7 +20,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const links = [
     [t.product, "/"], [t.packages, "/packages"], [dictionary.nav.enterprise==='Empresarial'?"Oficina":"Office", "/office"],
-    [t.marketplace, "/marketplace"], [t.enterprise, "/enterprise"],
+    ["iALMA", "/ialma"], [t.marketplace, "/marketplace"], [t.enterprise, "/enterprise"],
   ];
   return (
     <header className="site-header">
@@ -44,7 +44,7 @@ export function Footer() {
   const {dictionary}=useLocale(); const t=dictionary.footer;
   return (
     <footer className="footer">
-      <div className="footer-grid launch-footer-grid"><div><Brand/><p>{t.intro}</p></div><div><Link href="/packages">{dictionary.nav.packages}</Link><Link href="/office">{dictionary.nav.enterprise==='Empresarial'?'Oficina':'Office'}</Link><a {...bookingLinkProps()} aria-label={t.call}>{t.call}</a></div><div><Link href="/legal/privacy">{t.privacy}</Link><Link href="/legal/terms">{t.terms}</Link><Link href="/legal/cancellation">{t.cancellation}</Link></div></div><div className="footer-bottom"><span>© 2026 SEAINT Intelligence</span><span>Booking OS</span></div>
+      <div className="footer-grid launch-footer-grid"><div><Brand/><p>{t.intro}</p></div><div><Link href="/packages">{dictionary.nav.packages}</Link><Link href="/office">{dictionary.nav.enterprise==='Empresarial'?'Oficina':'Office'}</Link><Link href="/ialma">iALMA</Link><a {...bookingLinkProps()} aria-label={t.call}>{t.call}</a></div><div><Link href="/legal/privacy">{t.privacy}</Link><Link href="/legal/terms">{t.terms}</Link><Link href="/legal/cancellation">{t.cancellation}</Link></div></div><div className="footer-bottom"><span>© 2026 SEAINT Intelligence</span><span>Booking OS</span></div>
     </footer>
   );
 }
