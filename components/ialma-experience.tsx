@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import Link from "next/link";
@@ -13,6 +14,7 @@ import {
   RotateCcw,
   ShieldCheck,
   Sparkles,
+  Volume2,
   Workflow,
 } from "lucide-react";
 import { useLocale } from "@/components/locale-provider";
@@ -25,6 +27,13 @@ type Mode = {
   prompt: string;
   steps: string[];
   Icon: typeof PhoneCall;
+};
+
+type Representative = "female" | "male";
+
+const representativeAssets: Record<Representative, string> = {
+  female: "/ialma-female.webp",
+  male: "/ialma-male.webp",
 };
 
 function useIalmaCopy() {
@@ -116,7 +125,9 @@ export function IalmaConsole({ compact = false }: { compact?: boolean }) {
     <div className={`ialma-console ${compact ? "compact" : ""}`}>
       <header>
         <div className="ialma-identity">
-          <span className="ialma-orb"><i /><i /></span>
+          <span className="ialma-human-chip">
+            <img src={representativeAssets.female} alt="" />
+          </span>
           <div><b>iALMA</b><small>{es ? "CAPA DE INTELIGENCIA" : "INTELLIGENCE LAYER"}</small></div>
         </div>
         <span className="ialma-status"><i />{es ? "DEMO ACTIVA" : "DEMO ACTIVE"}</span>
@@ -159,6 +170,185 @@ export function IalmaConsole({ compact = false }: { compact?: boolean }) {
   );
 }
 
+export function IalmaHumanPreview({ compact = false }: { compact?: boolean }) {
+  const { es } = useIalmaCopy();
+  const [representative, setRepresentative] = useState<Representative>("female");
+  const female = representative === "female";
+
+  return (
+    <div className={`ialma-human-preview ${compact ? "compact" : ""}`}>
+      <div className="ialma-human-stage">
+        <img
+          src={representativeAssets[representative]}
+          alt={es ? "Representante digital de iALMA" : "iALMA digital representative"}
+        />
+        <span className="ialma-live-badge"><i />{es ? "REPRESENTANTE DIGITAL" : "DIGITAL REPRESENTATIVE"}</span>
+        <div className="ialma-human-caption">
+          <span>iALMA</span>
+          <h3>{female ? "Alma" : "Alex"}</h3>
+          <p>{es ? "Recepción · Seguimiento · Agenda" : "Reception · Follow-up · Scheduling"}</p>
+        </div>
+      </div>
+      <div className="ialma-human-picker" aria-label={es ? "Elegir representante" : "Choose representative"}>
+        <button
+          type="button"
+          className={female ? "active" : ""}
+          onClick={() => setRepresentative("female")}
+          aria-label="Female representative"
+        >
+          <img src={representativeAssets.female} alt="" />
+          <span>{es ? "Mujer" : "Female"}</span>
+        </button>
+        <button
+          type="button"
+          className={!female ? "active" : ""}
+          onClick={() => setRepresentative("male")}
+          aria-label="Male representative"
+        >
+          <img src={representativeAssets.male} alt="" />
+          <span>{es ? "Hombre" : "Male"}</span>
+        </button>
+        <small><ShieldCheck />{es ? "Siempre se identifica como IA." : "Always identifies itself as AI."}</small>
+      </div>
+    </div>
+  );
+}
+
+export function IalmaRepresentativeBuilder() {
+  const { es } = useIalmaCopy();
+  const [representative, setRepresentative] = useState<Representative>("female");
+  const [role, setRole] = useState("reception");
+  const [name, setName] = useState("Alma");
+  const [language, setLanguage] = useState("bilingual");
+  const [tone, setTone] = useState("warm");
+  const [speaking, setSpeaking] = useState(false);
+
+  const roles = es
+    ? [
+        ["reception", "Recepcionista", "Recibe llamadas y prepara citas."],
+        ["sales", "Setter de ventas", "Califica prospectos y prepara la siguiente acción."],
+        ["followup", "Seguimiento", "Retoma conversaciones y oportunidades abiertas."],
+        ["custom", "Rol personalizado", "Configurado alrededor de tu operación."],
+      ]
+    : [
+        ["reception", "Receptionist", "Receives calls and prepares appointments."],
+        ["sales", "Sales setter", "Qualifies leads and prepares the next action."],
+        ["followup", "Follow-up", "Re-engages conversations and open opportunities."],
+        ["custom", "Custom role", "Configured around your operation."],
+      ];
+  const selectedRole = roles.find(([id]) => id === role) ?? roles[0];
+  const roleName = selectedRole[1];
+  const greeting = es
+    ? `Hola, soy ${name || "Alma"}, tu ${roleName.toLowerCase()} digital de iALMA. Soy una asistente de inteligencia artificial y estoy aquí para ayudarte.`
+    : `Hi, I’m ${name || "Alma"}, your iALMA digital ${roleName.toLowerCase()}. I’m an AI assistant, and I’m here to help.`;
+
+  const previewVoice = () => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(greeting);
+    utterance.lang = language === "spanish" || es ? "es-MX" : "en-US";
+    utterance.rate = tone === "energetic" ? 1.08 : tone === "calm" ? 0.9 : 0.98;
+    utterance.onstart = () => setSpeaking(true);
+    utterance.onend = () => setSpeaking(false);
+    utterance.onerror = () => setSpeaking(false);
+    window.speechSynthesis.speak(utterance);
+  };
+
+  return (
+    <div className="ialma-builder">
+      <div className="ialma-builder-controls">
+        <span className="tech-label">{es ? "CONFIGURA LA EXPERIENCIA" : "CONFIGURE THE EXPERIENCE"}</span>
+        <h3>{es ? "Crea el rostro y la forma de trabajar de tu representante." : "Shape your representative’s look and way of working."}</h3>
+
+        <div className="ialma-builder-group">
+          <b>01 · {es ? "Representante" : "Representative"}</b>
+          <div className="ialma-builder-people">
+            {(["female", "male"] as Representative[]).map((person) => (
+              <button
+                key={person}
+                type="button"
+                className={representative === person ? "active" : ""}
+                onClick={() => {
+                  setRepresentative(person);
+                  if (name === "Alma" || name === "Alex") setName(person === "female" ? "Alma" : "Alex");
+                }}
+                aria-label={person === "female" ? "Female representative" : "Male representative"}
+              >
+                <img src={representativeAssets[person]} alt="" />
+                <span>{person === "female" ? (es ? "Mujer" : "Female") : (es ? "Hombre" : "Male")}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="ialma-builder-group">
+          <b>02 · {es ? "Rol" : "Role"}</b>
+          <div className="ialma-builder-options">
+            {roles.map(([id, label]) => (
+              <button key={id} type="button" className={role === id ? "active" : ""} onClick={() => setRole(id)}>
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="ialma-builder-pair">
+          <label>
+            <b>03 · {es ? "Nombre público" : "Public name"}</b>
+            <input value={name} maxLength={24} onChange={(event) => setName(event.target.value)} />
+          </label>
+          <label>
+            <b>04 · {es ? "Idioma" : "Language"}</b>
+            <select value={language} onChange={(event) => setLanguage(event.target.value)}>
+              <option value="bilingual">{es ? "Inglés + Español" : "English + Spanish"}</option>
+              <option value="english">English</option>
+              <option value="spanish">Español</option>
+            </select>
+          </label>
+        </div>
+
+        <div className="ialma-builder-group">
+          <b>05 · {es ? "Tono" : "Tone"}</b>
+          <div className="ialma-builder-options">
+            {[
+              ["warm", es ? "Cálido" : "Warm"],
+              ["direct", es ? "Directo" : "Direct"],
+              ["calm", es ? "Tranquilo" : "Calm"],
+              ["energetic", es ? "Energético" : "Energetic"],
+            ].map(([id, label]) => (
+              <button key={id} type="button" className={tone === id ? "active" : ""} onClick={() => setTone(id)}>
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <aside className="ialma-builder-preview">
+        <span className="ialma-live-badge"><i />{es ? "VISTA EN VIVO" : "LIVE PREVIEW"}</span>
+        <div className="ialma-builder-avatar">
+          <img src={representativeAssets[representative]} alt={es ? "Representante configurado" : "Configured representative"} />
+          <span className={speaking ? "speaking" : ""}><i /><i /><i /><i /></span>
+        </div>
+        <div className="ialma-builder-intro">
+          <small>{es ? "TU REPRESENTANTE DIGITAL" : "YOUR DIGITAL REPRESENTATIVE"}</small>
+          <h3>{name || (representative === "female" ? "Alma" : "Alex")}</h3>
+          <b>{roleName}</b>
+          <p>{greeting}</p>
+          <button type="button" className="launch-primary" onClick={previewVoice}>
+            <Volume2 />{speaking ? (es ? "Hablando…" : "Speaking…") : (es ? "Escuchar presentación" : "Hear introduction")}
+          </button>
+        </div>
+        <small className="ialma-builder-consent"><ShieldCheck />{
+          es
+            ? "Los avatares personalizados requieren autorización del propietario de la imagen y siempre incluyen divulgación de IA."
+            : "Custom likenesses require the image owner’s authorization and always include AI disclosure."
+        }</small>
+      </aside>
+    </div>
+  );
+}
+
 export function IalmaHomeSection() {
   const { es } = useIalmaCopy();
   return (
@@ -180,7 +370,7 @@ export function IalmaHomeSection() {
           </div>
           <small>{es ? "Disponible como implementación personalizada. Integraciones externas se cotizan según el proveedor." : "Available as a custom implementation. External integrations are scoped by provider."}</small>
         </div>
-        <IalmaConsole compact />
+        <IalmaHumanPreview compact />
       </div>
     </section>
   );
@@ -220,7 +410,15 @@ export function IalmaPage() {
             <a className="button button-ghost" href="#demo">{es ? "Probar demostración" : "Try the demonstration"}<ArrowRight /></a>
           </div>
         </div>
-        <div className="ialma-hero-mark" aria-hidden="true"><span className="ialma-orb"><i /><i /></span><b>iALMA</b><small>AI OPERATING LAYER</small></div>
+        <IalmaHumanPreview />
+      </section>
+      <section className="section-shell ialma-builder-section">
+        <div className="section-heading">
+          <span className="eyebrow">{es ? "CONSTRUYE TU REPRESENTANTE" : "BUILD YOUR REPRESENTATIVE"}</span>
+          <h2>{es ? "Dale rostro, voz y una función clara." : "Give it a face, a voice, and a clear job."}</h2>
+          <p>{es ? "Configura una experiencia humana y bilingüe antes de conectar proveedores reales." : "Configure a human, bilingual experience before connecting live providers."}</p>
+        </div>
+        <IalmaRepresentativeBuilder />
       </section>
       <section className="section-shell ialma-demo-section" id="demo">
         <div className="section-heading">

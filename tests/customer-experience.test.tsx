@@ -348,6 +348,11 @@ test("iALMA explains the add-on, runs safely, and translates without leaving Boo
   });
   assert.match(textOf(tree.root), /intelligent office that works beside your team/i);
   assert.match(textOf(tree.root), /Custom systems/i);
+  assert.ok(tree.root.findAllByType("img").some((node) => node.props.src === "/ialma-female.webp"));
+  assert.ok(tree.root.findAllByType("img").some((node) => node.props.src === "/ialma-male.webp"));
+  await act(() => button(tree.root, "Male representative").props.onClick());
+  await act(() => button(tree.root, "Sales setter").props.onClick());
+  assert.match(textOf(tree.root), /digital sales setter/i);
   await act(() => button(tree.root, "Run demonstration").props.onClick());
   assert.match(textOf(tree.root), /Workflow prepared/);
   assert.match(textOf(tree.root), /No calls, emails, messages, or calendar changes are sent/);
