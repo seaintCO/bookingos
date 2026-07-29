@@ -1,10 +1,28 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { resolveTenantHost } from "@/lib/platform";
 
 export async function proxy(request: NextRequest) {
+  const pathname = request.nextUrl.pathname;
+  const isPlatformAsset =
+    pathname.startsWith("/api") ||
+    pathname.startsWith("/_next") ||
+    pathname.startsWith("/site") ||
+    pathname === "/favicon.ico" ||
+    /\.[a-z0-9]+$/i.test(pathname);
+  if (!isPlatformAsset) {
+    const host = request.headers.get("x-forwarded-host") || request.headers.get("host") || "";
+    const resolved = resolveTenantHost(host, process.env.NEXT_PUBLIC_ROOT_DOMAIN || "seaintbooking.com");
+    if (resolved.kind === "subdomain" || resolved.kind === "custom-domain") {
+      const url = request.nextUrl.clone();
+      url.pathname = `/site/${encodeURIComponent(resolved.hostname)}${pathname === "/" ? "" : pathname}`;
+      return NextResponse.rewrite(url);
+    }
+  }
   const protectedPath =
-    request.nextUrl.pathname.startsWith("/portal") ||
-    request.nextUrl.pathname.startsWith("/admin");
+    pathname.startsWith("/portal") ||
+    pathname.startsWith("/dashboard") ||
+    pathname.startsWith("/admin");
 
   if (!protectedPath) return NextResponse.next();
 
@@ -37,7 +55,7 @@ export async function proxy(request: NextRequest) {
     );
   }
 
-  if (request.nextUrl.pathname.startsWith("/admin")) {
+  if (pathname.startsWith("/admin")) {
     const { data } = await client
       .from("profiles")
       .select("role")
@@ -51,4 +69,4 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ["/portal/:path*", "/admin/:path*"] };
+export const config = { matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"] };

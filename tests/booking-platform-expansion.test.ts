@@ -1,0 +1,80 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import test from "node:test";
+import {
+  canTransitionBooking,
+  correctionAllowance,
+  generateAvailability,
+  resolveTenantHost,
+  sanitizeSubdomain,
+  templateCatalog,
+  validateHostname,
+} from "../lib/platform";
+
+const root = process.cwd();
+
+test("template engine exposes five distinct categories and fifteen variations", () => {
+  assert.equal(templateCatalog.length, 15);
+  assert.deepEqual([...new Set(templateCatalog.map((item) => item.category))].sort(), ["beauty", "contractor", "portfolio", "professional", "restaurant"]);
+  for (const category of ["beauty", "contractor", "portfolio", "professional", "restaurant"]) {
+    assert.equal(templateCatalog.filter((item) => item.category === category).length, 3);
+  }
+  assert.equal(new Set(templateCatalog.map((item) => item.slug)).size, 15);
+});
+
+test("tenant hostname resolution separates platform, subdomain, and custom domain", () => {
+  assert.equal(resolveTenantHost("seaintbooking.com").kind, "platform");
+  assert.deepEqual(resolveTenantHost("acme.seaintbooking.com"), { kind: "subdomain", hostname: "acme.seaintbooking.com", slug: "acme" });
+  assert.equal(resolveTenantHost("www.acmecontracting.com").kind, "custom-domain");
+  assert.equal(resolveTenantHost("bookingos-tau.vercel.app").kind, "platform");
+  assert.equal(validateHostname("https://www.acmecontracting.com/path"), true);
+  assert.equal(validateHostname("localhost"), false);
+  assert.equal(sanitizeSubdomain("  ÁCME Roofing & Sons  "), "acme-roofing-sons");
+});
+
+test("support allowances and booking transitions enforce plan boundaries", () => {
+  assert.deepEqual(correctionAllowance("ready-website", 0), { included: 1, used: 0, remaining: 1, paymentRequired: false });
+  assert.equal(correctionAllowance("ready-website", 1).paymentRequired, true);
+  assert.equal(correctionAllowance("booking-platform", 1).remaining, 1);
+  assert.equal(canTransitionBooking("pending", "confirmed"), true);
+  assert.equal(canTransitionBooking("completed", "confirmed"), false);
+});
+
+test("availability generation removes overlapping time without losing adjacent slots", () => {
+  const slots = generateAvailability({
+    date: new Date("2026-07-27T12:00:00.000Z"),
+    rules: [{ day: 1, startMinutes: 9 * 60, endMinutes: 12 * 60 }],
+    durationMinutes: 60,
+    existing: [{ startsAt: "2026-07-27T15:00:00.000Z", endsAt: "2026-07-27T16:00:00.000Z" }],
+  });
+  assert.deepEqual(slots, ["2026-07-27T14:00:00.000Z", "2026-07-27T16:00:00.000Z"]);
+});
+
+test("production expansion migration includes tenancy, domains, tickets, booking, RLS, and concurrency protection", () => {
+  const sql = fs.readFileSync(path.join(root, "supabase/migrations/202607290001_booking_platform_expansion.sql"), "utf8");
+  for (const table of ["customer_intakes", "site_versions", "site_sections", "domains", "support_tickets", "booking_staff", "booking_availability_rules", "booking_customers", "bookings", "payments", "enterprise_leads", "app_settings"]) {
+    assert.match(sql, new RegExp(`create table if not exists public\\.${table}`));
+  }
+  assert.match(sql, /enable row level security/);
+  assert.match(sql, /bookings_staff_time_no_overlap/);
+  assert.match(sql, /create_booking_atomically/);
+  assert.match(sql, /contractor-bold/);
+  assert.match(sql, /portfolio-simple/);
+});
+
+test("platform routes, protected operations, APIs, and policy pages exist", () => {
+  const routes = [
+    "pricing/page.tsx", "templates/page.tsx", "templates/[category]/page.tsx", "templates/[category]/[variation]/page.tsx",
+    "website/page.tsx", "booking-platform/page.tsx", "start/page.tsx", "request-change/page.tsx", "domain-connect/page.tsx",
+    "dashboard/page.tsx", "dashboard/bookings/page.tsx", "dashboard/customers/page.tsx", "dashboard/services/page.tsx",
+    "admin/orders/page.tsx", "admin/sites/page.tsx", "admin/domains/page.tsx", "admin/tickets/page.tsx",
+    "api/platform/intakes/route.ts", "api/platform/availability/route.ts", "api/platform/bookings/route.ts",
+    "api/support-tickets/route.ts", "api/domains/route.ts", "api/site-inquiries/route.ts", "privacy/page.tsx", "terms/page.tsx",
+    "maintenance-policy/page.tsx", "domain-policy/page.tsx", "site/[hostname]/[[...path]]/page.tsx",
+  ];
+  for (const route of routes) assert.equal(fs.existsSync(path.join(root, "app", route)), true, route);
+  const proxy = fs.readFileSync(path.join(root, "proxy.ts"), "utf8");
+  assert.match(proxy, /resolveTenantHost/);
+  assert.match(proxy, /pathname\.startsWith\("\/dashboard"\)/);
+});

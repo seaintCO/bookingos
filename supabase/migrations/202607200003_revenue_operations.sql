@@ -100,4 +100,3 @@ language sql stable security invoker set search_path='' as $$
   coalesce((select sum(o.value_cents) from public.opportunities o where o.organization_id=target_organization_id and o.status='won' and o.closed_at::date=d.metric_day),0)
  from metric_days d order by d.metric_day;
 $$;
-

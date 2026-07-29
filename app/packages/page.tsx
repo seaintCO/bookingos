@@ -1,1 +1,3 @@
-import {PageShell} from "@/components/site-chrome";import {PackagesPage} from "@/components/packages-page";export default function Page(){return <PageShell><PackagesPage/></PageShell>}
+import { PageShell } from "@/components/site-chrome";
+import { PricingExperience } from "@/components/platform-marketing";
+export default function Page(){return <PageShell><PricingExperience /></PageShell>}

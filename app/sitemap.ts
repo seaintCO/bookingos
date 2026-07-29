@@ -5,7 +5,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ).replace(/\/$/, "");
   return [
     "",
-    "/packages",
+    "/pricing",
+    "/templates",
+    "/website",
+    "/booking-platform",
+    "/start",
     "/office",
     "/ialma",
     "/ai-agents",
@@ -14,6 +18,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/branding",
     "/marketplace",
     "/enterprise",
+    "/privacy",
+    "/terms",
+    "/maintenance-policy",
+    "/domain-policy",
   ].map((path) => ({
     url: `${base}${path}`,
     lastModified: new Date(),

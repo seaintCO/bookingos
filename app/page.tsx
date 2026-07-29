@@ -1,4 +1,7 @@
-"use client";
 import { PageShell } from "@/components/site-chrome";
-import { HomeExperience } from "@/components/home-experience";
-export default function Home(){return <PageShell><HomeExperience/></PageShell>}
+import { PlatformHome } from "@/components/platform-marketing";
+import { IalmaHomeSection } from "@/components/ialma-experience";
+
+export default function Home() {
+  return <PageShell><PlatformHome /><IalmaHomeSection /></PageShell>;
+}

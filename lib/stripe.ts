@@ -10,4 +10,6 @@ export function stripeClient() {
 export const checkoutPrices = {
   "booking-page": [env.STRIPE_BOOKING_SETUP_PRICE_ID, env.STRIPE_BOOKING_MONTHLY_PRICE_ID],
   "business-system": [env.STRIPE_BUSINESS_SETUP_PRICE_ID, env.STRIPE_BUSINESS_MONTHLY_PRICE_ID],
+  "ready-website": [env.STRIPE_READY_WEBSITE_SETUP_PRICE_ID, env.STRIPE_READY_WEBSITE_MONTHLY_PRICE_ID],
+  "booking-platform": [env.STRIPE_BOOKING_PLATFORM_SETUP_PRICE_ID, env.STRIPE_BOOKING_PLATFORM_MONTHLY_PRICE_ID],
 } as const;
