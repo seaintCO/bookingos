@@ -8,6 +8,7 @@ const schema = z.object({
   name: z.string().min(2).max(100),
   email: z.string().email(),
   phone: z.string().min(7).max(30),
+  contactPreference: z.enum(["sms", "phone", "email"]).default("sms"),
   message: z.string().min(10).max(3000),
   website: z.string().max(0).optional(),
 });
@@ -29,7 +30,7 @@ export async function POST(request: Request) {
       email: body.email,
       phone: body.phone,
       source: "ready-website",
-      data: { message: body.message, service_id: body.serviceId ?? null },
+      data: { message: body.message, service_id: body.serviceId ?? null, contact_preference: body.contactPreference },
     });
     if (error) throw error;
     await admin.from("notifications").insert({ organization_id: site.organization_id, channel: "email", template: "ready_website_lead_alert", status: "pending" });

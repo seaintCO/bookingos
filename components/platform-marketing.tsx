@@ -70,7 +70,7 @@ function TemplateVisual({
       <div className="template-visual-shade" />
       <nav>
         <b>{business || (es ? "TU EMPRESA" : "YOUR COMPANY")}</b>
-        <span>{es ? "Servicios · Trabajo · Contacto" : "Services · Work · Contact"}</span>
+        <span>{es ? "Inicio · Servicios · Trabajo · Contacto" : "Home · Services · Work · Contact"}</span>
       </nav>
       <main>
         <small>{template.categoryName[locale]} · {template.name[locale]}</small>
@@ -79,9 +79,10 @@ function TemplateVisual({
         <span className="template-visual-cta">{template.cta[locale]}<ArrowRight /></span>
       </main>
       <footer>
-        <span><b>01</b>{es ? "Diseño responsivo" : "Responsive design"}</span>
-        <span><b>02</b>EN / ES</span>
-        <span><b>03</b>{es ? "CTA conectado" : "Connected CTA"}</span>
+        <span><b>01</b>{es ? "Inicio" : "Home"}</span>
+        <span><b>02</b>{es ? "Servicios" : "Services"}</span>
+        <span><b>03</b>{es ? "Trabajo" : "Work"}</span>
+        <span><b>04</b>{es ? "Contacto y reserva" : "Contact and booking"}</span>
       </footer>
     </div>
   );
@@ -102,8 +103,8 @@ export function PlatformHome() {
           <h1>{es ? "Tu sitio debería conseguir el trabajo." : "Your website should win the job."}</h1>
           <p>
             {es
-              ? "Elige un diseño, personaliza tus colores y fotos, y recibe un sitio terminado—sin aprender un constructor. $99 de instalación y $20 al mes por hosting, SSL, mantenimiento y soporte."
-              : "Choose a design, personalize the colors and photography, and receive a finished website—without learning a builder. $99 setup and $20/month for hosting, SSL, maintenance, and support."}
+              ? "Recibe un sitio terminado de cuatro secciones con tu marca, servicios, trabajo, formulario de reserva y botones para llamar, enviar texto y email. $99 de instalación y $20 al mes por hosting, SSL, mantenimiento y soporte."
+              : "Receive a finished four-section website with your brand, services, work, booking-request form, and call, text, and email buttons. $99 setup and $20/month for hosting, SSL, maintenance, and support."}
           </p>
           <div className="platform-starter-offer">
             <strong>$99</strong>
@@ -147,7 +148,7 @@ export function PlatformHome() {
           {[
             [MonitorSmartphone, es ? "Elige tu dirección" : "Choose your direction", es ? "Quince diseños profesionales creados para negocios de servicios." : "Fifteen professional directions created for service businesses."],
             [Sparkles, es ? "Lo personalizamos" : "We personalize it", es ? "Tu marca, servicios, fotos, información y contenido bilingüe." : "Your brand, services, photos, information, and bilingual content."],
-            [CalendarCheck, es ? "Convierte visitantes" : "Convert visitors", es ? "Captura solicitudes o agrega reservas, disponibilidad y operaciones." : "Capture requests or add booking, availability, and operations."],
+            [CalendarCheck, es ? "Convierte visitantes" : "Convert visitors", es ? "Llamadas, textos, email y solicitudes de reserva en una sola página." : "Calls, texts, email, and booking requests from one clear page."],
             [TicketCheck, es ? "Nosotros lo mantenemos" : "We maintain it", es ? "Solicita correcciones sin aprender diseño ni tocar código." : "Request corrections without learning design or touching code."],
           ].map(([Icon, title, body], index) => {
             const ValueIcon = Icon as typeof MonitorSmartphone;
@@ -256,7 +257,12 @@ export function TemplateDetail({ template }: { template: TemplateDefinition }) {
         <section className="template-preview-story">
           <header><span>01</span><h2>{es ? "Una experiencia completa, no solo una portada." : "A complete experience, not only a hero."}</h2></header>
           <div>
-            {[es ? "Servicios que se entienden" : "Services people understand", es ? "Trabajo que genera confianza" : "Work that earns trust", es ? "Una acción que convierte" : "One action that converts"].map((item, index) => <article key={item}><small>0{index + 1}</small><h3>{item}</h3><p>{es ? "Cada bloque se personaliza con tu contenido, colores, fotos y objetivo." : "Every block is personalized with your content, colors, photography, and goal."}</p></article>)}
+            {[
+              es ? "Inicio que presenta el negocio" : "Home that presents the business",
+              es ? "Servicios que se entienden" : "Services people understand",
+              es ? "Trabajo que genera confianza" : "Work that earns trust",
+              es ? "Llamar, texto, reservar y email" : "Call, text, book, and email",
+            ].map((item, index) => <article key={item}><small>0{index + 1}</small><h3>{item}</h3><p>{es ? "Cada sección se personaliza con tu contenido, colores, fotos y objetivo." : "Every section is personalized with your content, colors, photography, and goal."}</p></article>)}
           </div>
         </section>
       </div>

@@ -143,3 +143,26 @@ test("homepage uses positive SEAINT positioning and routes visitors to the packa
   assert.match(finder, /team/);
   assert.match(finder, /Compare all packages/);
 });
+
+test("every Ready Website includes four sections and direct contact actions", () => {
+  const marketing = fs.readFileSync(path.join(root, "components/platform-marketing.tsx"), "utf8");
+  const renderer = fs.readFileSync(path.join(root, "components/template-renderer.tsx"), "utf8");
+  const contactForm = fs.readFileSync(path.join(root, "components/tenant-contact-form.tsx"), "utf8");
+  const generator = fs.readFileSync(path.join(root, "lib/site-generator.ts"), "utf8");
+  const inquiryApi = fs.readFileSync(path.join(root, "app/api/site-inquiries/route.ts"), "utf8");
+
+  assert.match(marketing, /finished four-section website/);
+  assert.match(marketing, /Home · Services · Work · Contact/);
+  for (const section of ["home", "services", "work", "contact"]) {
+    assert.match(generator, new RegExp(`id="${section}"`));
+    assert.match(renderer, new RegExp(`id="${section}"`));
+  }
+  for (const protocol of ["tel:", "sms:", "mailto:"]) {
+    assert.match(generator, new RegExp(protocol));
+    assert.match(renderer, new RegExp(protocol));
+  }
+  assert.match(generator, /id="booking-form"/);
+  assert.match(contactForm, /id="inquiry-form"/);
+  assert.match(contactForm, /contactPreference/);
+  assert.match(inquiryApi, /contact_preference/);
+});

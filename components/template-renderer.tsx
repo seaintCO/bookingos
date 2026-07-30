@@ -1,6 +1,5 @@
-import Link from "next/link";
 import type { CSSProperties } from "react";
-import { ArrowRight, Check, MapPin, Phone } from "lucide-react";
+import { ArrowRight, CalendarCheck, Check, Mail, MapPin, MessageSquare, Phone } from "lucide-react";
 import { templateBySlug } from "@/lib/platform";
 import { TenantContactForm } from "@/components/tenant-contact-form";
 
@@ -45,24 +44,34 @@ export function TemplateRenderer({ site, preview = false }: { site: TenantSiteDa
     { id: "demo-2", name: es ? "Servicio adicional" : "Additional service", description: es ? "Explica el resultado para tu cliente." : "Explain the customer outcome." },
     { id: "demo-3", name: es ? "Consulta" : "Consultation", description: es ? "Invita a tu cliente a dar el siguiente paso." : "Invite your customer to take the next step." },
   ];
+  const phone = site.business.phone?.trim();
+  const smsPhone = phone?.replace(/[^\d+]/g, "");
+  const email = site.business.email?.trim();
+  const bookingHref = site.bookingEnabled ? `/b/${site.slug}` : "#inquiry-form";
+  const contactActions = [
+    phone ? { href: `tel:${smsPhone}`, icon: Phone, label: es ? "Llamar" : "Call", detail: phone } : null,
+    phone ? { href: `sms:${smsPhone}`, icon: MessageSquare, label: es ? "Texto" : "Text", detail: es ? "Enviar mensaje" : "Send a message" } : null,
+    { href: bookingHref, icon: CalendarCheck, label: es ? "Reservar" : "Book", detail: es ? "Enviar solicitud" : "Send a request" },
+    email ? { href: `mailto:${email}`, icon: Mail, label: "Email", detail: email } : null,
+  ].filter(Boolean) as Array<{ href: string; icon: typeof Phone; label: string; detail: string }>;
 
   return (
     <main className={`published-template tone-${template.tone}`} style={style}>
       {preview && <div className="site-preview-notice">{es ? "BORRADOR PRIVADO · NO PUBLICADO" : "PRIVATE DRAFT · NOT PUBLISHED"}</div>}
       <nav className="published-nav">
-        <Link href="/"><b>{site.business.name}</b></Link>
-        <div><a href="#services">{es ? "Servicios" : "Services"}</a><a href="#work">{es ? "Proyectos" : "Work"}</a><a href="#about">{es ? "Nosotros" : "About"}</a></div>
-        <a className="published-cta" href="#contact">{site.bookingEnabled ? (es ? "Reservar" : "Book") : (es ? "Cotización" : "Estimate")}<ArrowRight /></a>
+        <a href="#home"><b>{site.business.name}</b></a>
+        <div><a href="#home">{es ? "Inicio" : "Home"}</a><a href="#services">{es ? "Servicios" : "Services"}</a><a href="#work">{es ? "Trabajo" : "Work"}</a><a href="#contact">{es ? "Contacto" : "Contact"}</a></div>
+        <a className="published-cta" href={bookingHref}>{es ? "Reservar" : "Book"}<ArrowRight /></a>
       </nav>
 
-      <header className="published-hero">
+      <header className="published-hero" id="home">
         <div className="published-hero-copy">
-          <span>{template.categoryName[site.locale]} · {site.business.serviceAreas?.[0] || (es ? "Tu área de servicio" : "Your service area")}</span>
+          <span>01 · {template.categoryName[site.locale]} · {site.business.serviceAreas?.[0] || (es ? "Tu área de servicio" : "Your service area")}</span>
           <h1>{site.business.description || template.headline[site.locale]}</h1>
           <p>{template.subheadline[site.locale]}</p>
           <div>
-            <a className="published-cta" href="#contact">{site.bookingEnabled ? template.cta[site.locale] : (es ? "Solicitar cotización" : "Request an estimate")}<ArrowRight /></a>
-            {site.business.phone && <a href={`tel:${site.business.phone}`}><Phone />{site.business.phone}</a>}
+            <a className="published-cta" href={bookingHref}>{site.bookingEnabled ? template.cta[site.locale] : (es ? "Solicitar reserva" : "Request a booking")}<ArrowRight /></a>
+            {phone && <a href={`tel:${smsPhone}`}><Phone />{phone}</a>}
           </div>
         </div>
         <aside aria-label={es ? "Señales de confianza" : "Trust signals"}>
@@ -73,12 +82,12 @@ export function TemplateRenderer({ site, preview = false }: { site: TenantSiteDa
       </header>
 
       <section className="published-services" id="services">
-        <header><span>01</span><h2>{es ? "Lo que hacemos" : "What we do"}</h2></header>
+        <header><span>02</span><h2>{es ? "Lo que hacemos" : "What we do"}</h2></header>
         <div>{services.map((service, index) => <article key={service.id}><span>0{index + 1}</span><h3>{service.name}</h3><p>{service.description}</p><Check /></article>)}</div>
       </section>
 
       <section className="published-work" id="work">
-        <header><span>02</span><h2>{es ? "Trabajo seleccionado" : "Selected work"}</h2><p>{es ? "Reemplaza estas imágenes con tus proyectos durante la preparación." : "Replace these images with your projects during preparation."}</p></header>
+        <header><span>03</span><h2>{es ? "Trabajo y confianza" : "Work and trust"}</h2><p>{es ? "Tus proyectos, historia y reputación se presentan juntos para que el cliente pueda decidir con confianza." : "Your projects, story, and reputation work together so customers can decide with confidence."}</p></header>
         <div>{[0, 1, 2].map((index) => {
           const project = site.projects?.[index];
           const image = project?.image || template.heroImage;
@@ -86,20 +95,25 @@ export function TemplateRenderer({ site, preview = false }: { site: TenantSiteDa
         })}</div>
       </section>
 
-      <section className="published-about" id="about">
-        <span>03</span>
-        <div><h2>{es ? "Creado alrededor de tu reputación." : "Built around your reputation."}</h2><p>{es ? "Tu historia, credenciales, proceso y testimonios viven aquí—presentados con claridad y confianza." : "Your story, credentials, process, and testimonials live here—presented with clarity and trust."}</p></div>
-        <div className="published-facts"><span><b>EN / ES</b><small>{es ? "Experiencia bilingüe" : "Bilingual experience"}</small></span><span><b>SSL</b><small>{es ? "Sitio protegido" : "Secure website"}</small></span><span><b>SEAINT</b><small>{es ? "Mantenimiento incluido" : "Maintenance included"}</small></span></div>
-      </section>
-
       <section className="published-contact" id="contact">
-        <div><span>04</span><h2>{site.bookingEnabled ? (es ? "Elige el siguiente paso." : "Choose the next step.") : (es ? "Cuéntanos sobre tu proyecto." : "Tell us about your project.")}</h2><p>{es ? "Este formulario se conecta con el registro seguro de tu empresa." : "This form connects to your company’s secure record."}</p></div>
+        <div>
+          <span>04</span>
+          <h2>{es ? "Llama, escribe o solicita una reserva." : "Call, text, or request a booking."}</h2>
+          <p>{es ? "Elige la forma más fácil de comunicarte o completa el formulario. La empresa recibirá tus datos y cómo prefieres que te responda." : "Choose the easiest way to connect or complete the form. The business receives your details and preferred response method."}</p>
+          <div className="published-contact-actions">
+            {contactActions.map(({ href, icon: Icon, label, detail }) => <a href={href} key={label}><Icon /><span><b>{label}</b><small>{detail}</small></span><ArrowRight /></a>)}
+          </div>
+        </div>
         <TenantContactForm siteId={site.id} slug={site.slug} services={services.map(({ id, name }) => ({ id, name }))} locale={site.locale} bookingEnabled={Boolean(site.bookingEnabled)} />
       </section>
 
+      <nav className="published-mobile-actions" aria-label={es ? "Acciones de contacto" : "Contact actions"}>
+        {contactActions.map(({ href, icon: Icon, label }) => <a href={href} key={label}><Icon /><span>{label}</span></a>)}
+      </nav>
+
       <footer className="published-footer">
         <b>{site.business.name}</b>
-        <span>{site.business.address && <><MapPin />{site.business.address}</>}{site.business.email}</span>
+        <span>{site.business.address && <><MapPin />{site.business.address}</>}{email && <a href={`mailto:${email}`}>{email}</a>}</span>
         <small>{es ? "Sitio impulsado por Booking OS de SEAINT." : "Website powered by Booking OS by SEAINT."}</small>
       </footer>
     </main>

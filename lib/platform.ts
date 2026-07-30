@@ -19,8 +19,8 @@ export const platformPlans = {
       es: "Un sitio profesional para tu negocio de servicios, sin un editor complicado.",
     },
     features: {
-      en: ["Professional template", "Mobile optimization", "Contact and estimate form", "English and Spanish", "SEAINT subdomain", "Custom-domain connection", "One small correction each month", "Hosting, SSL, and maintenance"],
-      es: ["Plantilla profesional", "Optimización móvil", "Formulario de contacto y cotización", "Inglés y español", "Subdominio de SEAINT", "Conexión de dominio propio", "Una corrección pequeña al mes", "Hosting, SSL y mantenimiento"],
+      en: ["Four-section one-page website", "Professional template and mobile optimization", "Call, text, book, and email actions", "Contact and booking-request form", "English and Spanish", "SEAINT subdomain or custom domain", "One small correction each month", "Hosting, SSL, and maintenance"],
+      es: ["Sitio de una página con cuatro secciones", "Plantilla profesional y optimización móvil", "Acciones para llamar, enviar texto, reservar y escribir", "Formulario de contacto y solicitud de reserva", "Inglés y español", "Subdominio SEAINT o dominio propio", "Una corrección pequeña al mes", "Hosting, SSL y mantenimiento"],
     },
   },
   "booking-platform": {

@@ -528,3 +528,28 @@
   .template-preview-story{padding:70px 20px}.template-preview-story>header{grid-template-columns:1fr}.template-preview-story>div{grid-template-columns:1fr}.template-preview-story article{min-height:190px}.template-preview-story h3{margin-top:35px}
   .start-template-options button{min-height:320px}.start-final-review>.template-visual{min-height:550px}.published-hero{width:calc(100% - 20px);min-height:650px;margin:10px auto;padding:70px 20px 25px;background-image:linear-gradient(180deg,rgba(3,9,7,.22),rgba(3,9,7,.92) 65%),var(--tenant-hero);background-position:center,var(--tenant-hero-position);align-items:end}.published-hero-copy h1{font-size:55px}.published-hero-copy>div{align-items:stretch;flex-direction:column}.published-hero-copy>div>a{width:100%;justify-content:center}.published-hero>aside{grid-template-columns:1fr}.published-hero>aside span{border-right:0;border-bottom:1px solid rgba(255,255,255,.14)}
 }
+
+/* Four-section Ready Website contact system */
+.published-contact-body{display:flex;flex-direction:column;gap:12px}
+.published-contact-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:28px}
+.published-contact-actions>a{min-height:88px;padding:15px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);background:color-mix(in srgb,var(--tenant-accent) 7%,transparent);display:grid;grid-template-columns:26px 1fr 16px;align-items:center;gap:10px;transition:.2s}
+.published-contact-actions>a:hover{border-color:var(--tenant-accent);background:color-mix(in srgb,var(--tenant-accent) 13%,transparent);transform:translateY(-2px)}
+.published-contact-actions>a>svg{width:19px;color:var(--tenant-accent)}
+.published-contact-actions>a>svg:last-child{width:13px;opacity:.5}
+.published-contact-actions>a>span{min-width:0;display:flex;flex-direction:column}
+.published-contact-actions>a b{font-size:11px}
+.published-contact-actions>a small{max-width:210px;margin-top:4px;opacity:.58;font-size:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.published-contact-body .published-booking-link{min-height:92px;padding:20px}
+.published-mobile-actions{display:none}
+.template-preview-story>div{grid-template-columns:repeat(4,1fr)}
+
+@media(max-width:700px){
+  .published-template{padding-bottom:70px}
+  .published-contact-actions{grid-template-columns:1fr 1fr}
+  .published-contact-actions>a{min-height:78px;padding:12px;grid-template-columns:23px 1fr}
+  .published-contact-actions>a>svg:last-child{display:none}
+  .published-mobile-actions{height:68px;padding:0 max(5px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(5px,env(safe-area-inset-left));border-top:1px solid #25352f;background:rgba(5,14,11,.96);backdrop-filter:blur(18px);display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;z-index:50;left:0;right:0;bottom:0}
+  .published-mobile-actions a{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;color:#dfeae5;font-size:8px}
+  .published-mobile-actions svg{width:17px;color:var(--tenant-accent)}
+  .template-preview-story>div{grid-template-columns:1fr}
+}
