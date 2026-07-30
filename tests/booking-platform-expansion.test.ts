@@ -11,6 +11,7 @@ import {
   templateCatalog,
   validateHostname,
 } from "../lib/platform";
+import { recommendPackage } from "../lib/package-recommender";
 
 const root = process.cwd();
 
@@ -101,4 +102,44 @@ test("customer generator accepts real assets and exports autonomous website code
   assert.match(generator, /generateStandaloneSite/);
   assert.match(generator, /class="hero"/);
   assert.match(generator, /@media\(max-width:760px\)/);
+});
+
+test("package finder recommends the smallest capable current offer", () => {
+  assert.equal(recommendPackage({
+    industry: "contractor",
+    budget: "starter",
+    need: "website",
+    team: "solo",
+  }).plan, "ready-website");
+  assert.equal(recommendPackage({
+    industry: "beauty",
+    budget: "launch",
+    need: "booking",
+    team: "small",
+  }).plan, "booking-platform");
+  assert.equal(recommendPackage({
+    industry: "restaurant",
+    budget: "custom",
+    need: "custom",
+    team: "multi",
+  }).plan, "enterprise");
+  assert.equal(recommendPackage({
+    industry: "professional",
+    budget: "starter",
+    need: "operations",
+    team: "small",
+  }).confidence, "guided");
+});
+
+test("homepage uses positive SEAINT positioning and routes visitors to the package finder", () => {
+  const marketing = fs.readFileSync(path.join(root, "components/platform-marketing.tsx"), "utf8");
+  const finder = fs.readFileSync(path.join(root, "components/package-finder.tsx"), "utf8");
+  assert.doesNotMatch(marketing, /Wix|Squarespace|GoDaddy/i);
+  assert.match(marketing, /pricing#package-finder/);
+  assert.match(marketing, /Find my package/);
+  assert.match(finder, /budget/);
+  assert.match(finder, /industry/);
+  assert.match(finder, /need/);
+  assert.match(finder, /team/);
+  assert.match(finder, /Compare all packages/);
 });

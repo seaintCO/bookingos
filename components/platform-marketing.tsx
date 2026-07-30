@@ -21,6 +21,7 @@ import {
   Upload,
 } from "lucide-react";
 import { useLocale } from "@/components/locale-provider";
+import { PackageFinder } from "@/components/package-finder";
 import {
   platformPlans,
   templateCatalog,
@@ -108,6 +109,10 @@ export function PlatformHome() {
             <strong>$99</strong>
             <span><b>{es ? "PAGO DE INSTALACIÓN" : "ONE-TIME SETUP"}</b><small>{es ? "Luego $20/mes · Sin contrato largo" : "Then $20/month · No long contract"}</small></span>
           </div>
+          <Link className="starter-discovery-link" href="/pricing#package-finder">
+            <span><b>{es ? "¿Necesitas más que un sitio?" : "Need more than a website?"}</b><small>{es ? "Compara los paquetes o recibe una recomendación en 60 segundos." : "Compare every package or get a recommendation in 60 seconds."}</small></span>
+            {es ? "Encontrar mi paquete" : "Find my package"}<ArrowRight />
+          </Link>
           <div className="platform-sales-actions">
             <Link className="button starter-button" href="/start?plan=ready-website">{es ? "Obtener mi sitio por $99" : "Get my $99 website"}<ArrowRight /></Link>
             <Link className="button button-ghost" href="/templates">{es ? "Explorar diseños" : "Explore designs"}<LayoutTemplate /></Link>
@@ -135,8 +140,8 @@ export function PlatformHome() {
 
       <section className="platform-value section-shell">
         <div className="section-heading">
-          <span className="eyebrow">{es ? "SIN CONSTRUCTORES COMPLICADOS" : "NO COMPLICATED BUILDERS"}</span>
-          <h2>{es ? "Wix te da herramientas. SEAINT te da el sitio terminado." : "Wix gives you tools. SEAINT gives you the finished website."}</h2>
+          <span className="eyebrow">{es ? "UN PROCESO SENCILLO Y TERMINADO" : "A SIMPLE, FINISHED PROCESS"}</span>
+          <h2>{es ? "Tú eliges la dirección. SEAINT entrega el sitio terminado." : "You choose the direction. SEAINT delivers the finished website."}</h2>
         </div>
         <div className="platform-value-grid">
           {[
@@ -167,7 +172,8 @@ export function PricingExperience({ compact = false }: { compact?: boolean }) {
           <h1>{compact ? (es ? "Comienza terminado. Expande cuando lo necesites." : "Start finished. Expand when you need it.") : (es ? "Un sitio profesional. Una plataforma cuando estés listo." : "A professional website. A platform when you are ready.")}</h1>
           <p>{es ? "Precios claros para sitios listos y reservas. Proyectos empresariales se cotizan después de conocer el alcance." : "Clear pricing for ready websites and booking. Enterprise projects are scoped after qualification."}</p>
         </div>
-        <div className="platform-pricing-grid">
+        {!compact && <PackageFinder />}
+        <div className="platform-pricing-grid" id="all-packages">
           {(Object.keys(platformPlans) as PlanKey[]).map((key, index) => {
             const plan = platformPlans[key];
             const custom = plan.setup === null;
@@ -187,6 +193,12 @@ export function PricingExperience({ compact = false }: { compact?: boolean }) {
             );
           })}
         </div>
+        {compact && (
+          <div className="pricing-discovery-cta">
+            <span><b>{es ? "¿No sabes cuál necesitas?" : "Not sure which one fits?"}</b><small>{es ? "Cuéntanos tu presupuesto, industria y objetivo." : "Tell us your budget, industry, and goal."}</small></span>
+            <Link className="button" href="/pricing#package-finder">{es ? "Encontrar mi paquete" : "Find my package"}<ArrowRight /></Link>
+          </div>
+        )}
       </div>
     </section>
   );
