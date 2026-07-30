@@ -21,6 +21,13 @@ test("template engine exposes five distinct categories and fifteen variations", 
     assert.equal(templateCatalog.filter((item) => item.category === category).length, 3);
   }
   assert.equal(new Set(templateCatalog.map((item) => item.slug)).size, 15);
+  assert.equal(new Set(templateCatalog.map((item) => item.heroImage)).size, 5);
+  for (const template of templateCatalog) {
+    assert.match(template.heroImage, /^\/templates\/.+-hero\.webp$/);
+    assert.ok(template.headline.en.length > 10);
+    assert.ok(template.headline.es.length > 10);
+    assert.equal(fs.existsSync(path.join(root, "public", template.heroImage)), true, template.heroImage);
+  }
 });
 
 test("tenant hostname resolution separates platform, subdomain, and custom domain", () => {
@@ -61,6 +68,8 @@ test("production expansion migration includes tenancy, domains, tickets, booking
   assert.match(sql, /create_booking_atomically/);
   assert.match(sql, /contractor-bold/);
   assert.match(sql, /portfolio-simple/);
+  assert.match(sql, /intake-assets/);
+  assert.match(sql, /customerHeroUpload/);
 });
 
 test("platform routes, protected operations, APIs, and policy pages exist", () => {
@@ -69,7 +78,7 @@ test("platform routes, protected operations, APIs, and policy pages exist", () =
     "website/page.tsx", "booking-platform/page.tsx", "start/page.tsx", "request-change/page.tsx", "domain-connect/page.tsx",
     "dashboard/page.tsx", "dashboard/bookings/page.tsx", "dashboard/customers/page.tsx", "dashboard/services/page.tsx",
     "admin/orders/page.tsx", "admin/sites/page.tsx", "admin/domains/page.tsx", "admin/tickets/page.tsx",
-    "api/platform/intakes/route.ts", "api/platform/availability/route.ts", "api/platform/bookings/route.ts",
+    "api/platform/intakes/route.ts", "api/platform/availability/route.ts", "api/platform/bookings/route.ts", "api/platform/site-code/route.ts",
     "api/support-tickets/route.ts", "api/domains/route.ts", "api/site-inquiries/route.ts", "privacy/page.tsx", "terms/page.tsx",
     "maintenance-policy/page.tsx", "domain-policy/page.tsx", "site/[hostname]/[[...path]]/page.tsx",
   ];
@@ -77,4 +86,19 @@ test("platform routes, protected operations, APIs, and policy pages exist", () =
   const proxy = fs.readFileSync(path.join(root, "proxy.ts"), "utf8");
   assert.match(proxy, /resolveTenantHost/);
   assert.match(proxy, /pathname\.startsWith\("\/dashboard"\)/);
+});
+
+test("customer generator accepts real assets and exports autonomous website code", () => {
+  const start = fs.readFileSync(path.join(root, "components/platform-marketing.tsx"), "utf8");
+  const intake = fs.readFileSync(path.join(root, "app/api/platform/intakes/route.ts"), "utf8");
+  const generator = fs.readFileSync(path.join(root, "lib/site-generator.ts"), "utf8");
+  assert.match(start, /Use SEAINT photo/);
+  assert.match(start, /Upload my photo/);
+  assert.match(start, /Download generated code/);
+  assert.match(start, /Get my \$99 website/);
+  assert.match(intake, /multipart\/form-data/);
+  assert.match(intake, /intake-assets/);
+  assert.match(generator, /generateStandaloneSite/);
+  assert.match(generator, /class="hero"/);
+  assert.match(generator, /@media\(max-width:760px\)/);
 });

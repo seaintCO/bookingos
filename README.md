@@ -18,6 +18,10 @@ Domains are customer-owned and renewed separately. SEAINT connects them without 
 - Supabase authentication, Postgres, Storage, and organization-scoped row-level security
 - Stripe Checkout with setup and recurring Price IDs
 - Signature-verified, idempotent Stripe webhooks; redirects never grant access
+- Five original SEAINT industry photo collections across fifteen responsive visual directions
+- Customer-selectable SEAINT hero photography or a private custom hero upload
+- Real logo, hero, and project-file intake into private Supabase Storage
+- Deterministic standalone HTML generation through `/api/platform/site-code`
 - One Vercel project with wildcard subdomain and custom-hostname resolution in `proxy.ts`
 - Data-driven tenant rendering through `TemplateRenderer`
 - English and Spanish state persisted by the existing locale provider
@@ -34,6 +38,8 @@ The engine includes 15 distinct, data-driven directions:
 - Portfolio: Creative, Luxury, Simple
 
 Templates are records in `site_templates`; customer content, services, colors, assets, pages, and publishing versions are separate tenant data. A template update therefore does not copy or fork the application.
+
+The three supplied reference builds were translated into native reusable design principles—architectural editorial spacing, luxury property storytelling, and cinematic restaurant presentation. They are not embedded as external HTML, Tailwind CDN, GSAP, Three.js, or third-party runtime dependencies.
 
 ## Local setup
 
@@ -137,6 +143,10 @@ The request flow is:
 Customer intake creates a private record. Payment verification updates the intake. SEAINT creates and reviews the tenant draft, stores an immutable `site_versions` snapshot, approves it, and publishes a selected version. Only `published` sites render publicly. Redirect or success pages never publish or provision access.
 
 Production admin provisioning should remain a deliberate SEAINT action until Supabase Auth invitation email, content review, and selected subdomain have all succeeded.
+
+The public builder now produces a live branded preview before submission. A customer can choose the $99 Ready Website or $999 Booking Platform, select an industry and visual direction, enter business information, customize colors, use the included SEAINT photography or upload a hero image, upload a logo and project gallery, review the generated site, and download standalone HTML source.
+
+Production image uploads are restricted to approved MIME types and 8 MB per asset. Intake assets are stored in the private `intake-assets` bucket. Copy only approved files into public `site-assets` during publishing.
 
 ## Support and maintenance
 

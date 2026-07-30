@@ -20,6 +20,8 @@ export type TenantSiteData = {
     primaryColor?: string | null;
     secondaryColor?: string | null;
     logoPath?: string | null;
+    heroImage?: string | null;
+    heroPosition?: string | null;
     serviceAreas?: string[];
   };
   services: Array<{ id: string; name: string; description?: string | null }>;
@@ -35,6 +37,8 @@ export function TemplateRenderer({ site, preview = false }: { site: TenantSiteDa
     "--tenant-bg": template.background,
     "--tenant-accent": site.business.primaryColor || template.accent,
     "--tenant-secondary": site.business.secondaryColor || "#eaf2ee",
+    "--tenant-hero": `url("${site.business.heroImage || template.heroImage}")`,
+    "--tenant-hero-position": site.business.heroPosition || template.heroPosition,
   } as CSSProperties;
   const services = site.services.length ? site.services : [
     { id: "demo-1", name: es ? "Servicio principal" : "Primary service", description: es ? "Describe aquí lo que haces mejor." : "Describe what you do best here." },
@@ -52,13 +56,20 @@ export function TemplateRenderer({ site, preview = false }: { site: TenantSiteDa
       </nav>
 
       <header className="published-hero">
-        <span>{template.categoryName[site.locale]} · {site.business.serviceAreas?.[0] || (es ? "Tu área de servicio" : "Your service area")}</span>
-        <h1>{site.business.description || (es ? "Trabajo profesional. Una experiencia fácil para tus clientes." : "Professional work. An easy experience for your customers.")}</h1>
-        <p>{es ? "Servicios claros, proyectos reales y una forma directa de comunicarse con tu empresa." : "Clear services, real projects, and a direct way to contact your business."}</p>
-        <div>
-          <a className="published-cta" href="#contact">{site.bookingEnabled ? (es ? "Ver disponibilidad" : "See availability") : (es ? "Solicitar cotización" : "Request an estimate")}<ArrowRight /></a>
-          {site.business.phone && <a href={`tel:${site.business.phone}`}><Phone />{site.business.phone}</a>}
+        <div className="published-hero-copy">
+          <span>{template.categoryName[site.locale]} · {site.business.serviceAreas?.[0] || (es ? "Tu área de servicio" : "Your service area")}</span>
+          <h1>{site.business.description || template.headline[site.locale]}</h1>
+          <p>{template.subheadline[site.locale]}</p>
+          <div>
+            <a className="published-cta" href="#contact">{site.bookingEnabled ? template.cta[site.locale] : (es ? "Solicitar cotización" : "Request an estimate")}<ArrowRight /></a>
+            {site.business.phone && <a href={`tel:${site.business.phone}`}><Phone />{site.business.phone}</a>}
+          </div>
         </div>
+        <aside aria-label={es ? "Señales de confianza" : "Trust signals"}>
+          <span><b>01</b>{es ? "Optimizado para móvil" : "Mobile optimized"}</span>
+          <span><b>02</b>{es ? "Inglés y español" : "English and Spanish"}</span>
+          <span><b>03</b>{site.bookingEnabled ? (es ? "Reservas conectadas" : "Connected booking") : (es ? "Solicitudes directas" : "Direct inquiries")}</span>
+        </aside>
       </header>
 
       <section className="published-services" id="services">
@@ -70,7 +81,8 @@ export function TemplateRenderer({ site, preview = false }: { site: TenantSiteDa
         <header><span>02</span><h2>{es ? "Trabajo seleccionado" : "Selected work"}</h2><p>{es ? "Reemplaza estas imágenes con tus proyectos durante la preparación." : "Replace these images with your projects during preparation."}</p></header>
         <div>{[0, 1, 2].map((index) => {
           const project = site.projects?.[index];
-          return <article key={project?.id || index} style={project?.image ? { backgroundImage: `url(${project.image})` } : undefined}><span>{project?.title || (es ? `Proyecto 0${index + 1}` : `Project 0${index + 1}`)}</span></article>;
+          const image = project?.image || template.heroImage;
+          return <article key={project?.id || index} style={{ backgroundImage: `linear-gradient(180deg,transparent,rgba(0,0,0,.72)),url("${image}")`, backgroundPosition: index === 0 ? template.heroPosition : `${42 + index * 18}% center` }}><span>{project?.title || (es ? `Proyecto 0${index + 1}` : `Project 0${index + 1}`)}</span></article>;
         })}</div>
       </section>
 

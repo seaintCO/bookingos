@@ -1,21 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowRight,
   CalendarCheck,
   Check,
   ChevronLeft,
   ChevronRight,
+  Download,
   Globe2,
   Headphones,
+  ImageIcon,
   LayoutTemplate,
   LockKeyhole,
   MonitorSmartphone,
   ShieldCheck,
   Sparkles,
   TicketCheck,
+  Upload,
 } from "lucide-react";
 import { useLocale } from "@/components/locale-provider";
 import {
@@ -38,26 +41,75 @@ function money(value: number | null, locale: PlatformLocale) {
   }).format(value);
 }
 
+function TemplateVisual({
+  template,
+  locale,
+  mode = "card",
+  business,
+  heroImage,
+  accent,
+}: {
+  template: TemplateDefinition;
+  locale: PlatformLocale;
+  mode?: "card" | "console" | "full" | "builder";
+  business?: string;
+  heroImage?: string;
+  accent?: string;
+}) {
+  const es = locale === "es";
+  const style = {
+    "--preview-bg": template.background,
+    "--preview-accent": accent || template.accent,
+    "--preview-image": `url("${heroImage || template.heroImage}")`,
+    "--preview-position": template.heroPosition,
+  } as React.CSSProperties;
+  return (
+    <div className={`template-visual template-visual-${mode} tone-${template.tone}`} style={style}>
+      <div className="template-visual-image" />
+      <div className="template-visual-shade" />
+      <nav>
+        <b>{business || (es ? "TU EMPRESA" : "YOUR COMPANY")}</b>
+        <span>{es ? "Servicios · Trabajo · Contacto" : "Services · Work · Contact"}</span>
+      </nav>
+      <main>
+        <small>{template.categoryName[locale]} · {template.name[locale]}</small>
+        <h2>{template.headline[locale]}</h2>
+        {mode !== "card" && <p>{template.subheadline[locale]}</p>}
+        <span className="template-visual-cta">{template.cta[locale]}<ArrowRight /></span>
+      </main>
+      <footer>
+        <span><b>01</b>{es ? "Diseño responsivo" : "Responsive design"}</span>
+        <span><b>02</b>EN / ES</span>
+        <span><b>03</b>{es ? "CTA conectado" : "Connected CTA"}</span>
+      </footer>
+    </div>
+  );
+}
+
 export function PlatformHome() {
   const { locale } = useLocale();
   const es = locale === "es";
   const [active, setActive] = useState(0);
-  const highlights = templateCatalog.slice(0, 6);
+  const highlights = templateCatalog;
   const template = highlights[active];
 
   return (
     <div className="platform-home">
       <section className="platform-sales-hero section-shell">
         <div className="platform-sales-copy">
-          <span className="eyebrow">{es ? "SITIOS TERMINADOS · SISTEMAS QUE RESERVAN" : "FINISHED WEBSITES · SYSTEMS THAT BOOK"}</span>
+          <span className="eyebrow">{es ? "TU NEGOCIO EN LÍNEA DESDE $99" : "YOUR BUSINESS ONLINE FROM $99"}</span>
           <h1>{es ? "Tu sitio debería conseguir el trabajo." : "Your website should win the job."}</h1>
           <p>
             {es
-              ? "Elige un diseño, agrega tu información y deja que SEAINT maneje la tecnología. Sitios profesionales desde $99 o una plataforma de reservas completa desde $999."
-              : "Choose a design, add your information, and let SEAINT handle the technology. Professional websites from $99 or a complete booking platform from $999."}
+              ? "Elige un diseño, personaliza tus colores y fotos, y recibe un sitio terminado—sin aprender un constructor. $99 de instalación y $20 al mes por hosting, SSL, mantenimiento y soporte."
+              : "Choose a design, personalize the colors and photography, and receive a finished website—without learning a builder. $99 setup and $20/month for hosting, SSL, maintenance, and support."}
           </p>
+          <div className="platform-starter-offer">
+            <strong>$99</strong>
+            <span><b>{es ? "PAGO DE INSTALACIÓN" : "ONE-TIME SETUP"}</b><small>{es ? "Luego $20/mes · Sin contrato largo" : "Then $20/month · No long contract"}</small></span>
+          </div>
           <div className="platform-sales-actions">
-            <Link className="button" href="/start">{es ? "Crear mi sitio" : "Start my website"}<ArrowRight /></Link>
+            <Link className="button starter-button" href="/start?plan=ready-website">{es ? "Obtener mi sitio por $99" : "Get my $99 website"}<ArrowRight /></Link>
             <Link className="button button-ghost" href="/templates">{es ? "Explorar diseños" : "Explore designs"}<LayoutTemplate /></Link>
           </div>
           <div className="platform-trust-line">
@@ -72,15 +124,7 @@ export function PlatformHome() {
             <span><i />SEAINT DESIGN COLLECTION</span>
             <small>{String(active + 1).padStart(2, "0")} / {String(highlights.length).padStart(2, "0")}</small>
           </header>
-          <div className={`template-miniature tone-${template.tone}`}>
-            <nav><b>{es ? "TU EMPRESA" : "YOUR COMPANY"}</b><span>{es ? "Servicios · Proyectos · Contacto" : "Services · Projects · Contact"}</span></nav>
-            <main>
-              <small>{template.categoryName[locale]}</small>
-              <h2>{es ? "Trabajo excelente. Presentado profesionalmente." : "Excellent work. Presented professionally."}</h2>
-              <button>{es ? "Solicitar cotización" : "Request an estimate"}</button>
-            </main>
-            <div><i /><i /><i /></div>
-          </div>
+          <TemplateVisual template={template} locale={locale} mode="console" />
           <footer>
             <button aria-label={es ? "Diseño anterior" : "Previous design"} onClick={() => setActive((active - 1 + highlights.length) % highlights.length)}><ChevronLeft /></button>
             <span><b>{template.name[locale]}</b><small>{template.categoryName[locale]}</small></span>
@@ -128,7 +172,8 @@ export function PricingExperience({ compact = false }: { compact?: boolean }) {
             const plan = platformPlans[key];
             const custom = plan.setup === null;
             return (
-              <article key={key} className={key === "booking-platform" ? "featured" : ""}>
+              <article key={key} className={key === "ready-website" ? "featured starter-plan" : ""}>
+                {key === "ready-website" && <em className="offer-ribbon">{es ? "MEJOR FORMA DE COMENZAR" : "BEST WAY TO START"}</em>}
                 <span className="demo-label">0{index + 1}</span>
                 <h2>{plan.name[locale]}</h2>
                 <p>{plan.summary[locale]}</p>
@@ -137,7 +182,7 @@ export function PricingExperience({ compact = false }: { compact?: boolean }) {
                 <ul>{plan.features[locale].map((feature) => <li key={feature}><Check />{feature}</li>)}</ul>
                 {custom
                   ? <BookingLink ariaLabel={es ? "Solicitar cotización personalizada" : "Request a custom quote"}>{es ? "Solicitar cotización" : "Request a custom quote"}</BookingLink>
-                  : <Link className="button" href={`/start?plan=${key}`}>{es ? "Elegir este sistema" : "Choose this system"}<ArrowRight /></Link>}
+                  : <Link className="button" href={`/start?plan=${key}`}>{key === "ready-website" ? (es ? "Crear mi sitio por $99" : "Build my $99 website") : (es ? "Crear mi plataforma" : "Build my platform")}<ArrowRight /></Link>}
               </article>
             );
           })}
@@ -175,12 +220,8 @@ function TemplateCard({ template, locale }: { template: TemplateDefinition; loca
   const es = locale === "es";
   return (
     <article className="template-card" style={{ "--preview-bg": template.background, "--preview-accent": template.accent } as React.CSSProperties}>
-      <div className={`template-card-preview tone-${template.tone}`}>
-        <header><b>{es ? "TU EMPRESA" : "YOUR COMPANY"}</b><i /></header>
-        <main><small>{template.categoryName[locale]}</small><h3>{es ? "Creado para convertir atención en acción." : "Built to turn attention into action."}</h3><span>{es ? "Ver servicios" : "View services"}</span></main>
-        <footer><i /><i /><i /></footer>
-      </div>
-      <div><span><b>{template.name[locale]}</b><small>{template.categoryName[locale]}</small></span><Link href={`/templates/${template.category}/${template.tone}`}>{es ? "Vista previa" : "Preview"}<ArrowRight /></Link></div>
+      <TemplateVisual template={template} locale={locale} />
+      <div><span><b>{template.name[locale]}</b><small>{template.categoryName[locale]} · {es ? "Foto incluida o usa la tuya" : "Photo included or use your own"}</small></span><Link href={`/templates/${template.category}/${template.tone}`}>{es ? "Ver sitio" : "View site"}<ArrowRight /></Link></div>
     </article>
   );
 }
@@ -192,17 +233,20 @@ export function TemplateDetail({ template }: { template: TemplateDefinition }) {
     <section className="template-detail" style={{ "--preview-bg": template.background, "--preview-accent": template.accent } as React.CSSProperties}>
       <div className="template-detail-bar section-shell">
         <span><small>{template.categoryName[locale]}</small><b>{template.name[locale]}</b></span>
-        <div><Link href="/templates">{es ? "Todos los diseños" : "All designs"}</Link><Link className="button" href={`/start?template=${template.slug}`}>{es ? "Usar este diseño" : "Use this design"}<ArrowRight /></Link></div>
+        <div>
+          <Link href="/templates">{es ? "Todos los diseños" : "All designs"}</Link>
+          <a className="template-code-link" href={`/api/platform/site-code?template=${template.slug}&locale=${locale}`}><Download />{es ? "Descargar código" : "Download code"}</a>
+          <Link className="button" href={`/start?template=${template.slug}`}>{es ? "Personalizar este sitio" : "Customize this site"}<ArrowRight /></Link>
+        </div>
       </div>
-      <div className={`template-full-preview tone-${template.tone}`}>
-        <nav><b>{es ? "TU EMPRESA" : "YOUR COMPANY"}</b><span>{es ? "Inicio · Servicios · Proyectos · Nosotros" : "Home · Services · Projects · About"}</span><button>{es ? "Cotización" : "Estimate"}</button></nav>
-        <header>
-          <small>{template.categoryName[locale]} · {template.name[locale]}</small>
-          <h1>{es ? "Tu trabajo merece una presencia que se sienta profesional." : "Your work deserves a presence that feels professional."}</h1>
-          <p>{es ? "Servicios claros, proyectos reales y una acción sencilla para tu próximo cliente." : "Clear services, real projects, and one simple action for your next customer."}</p>
-          <button>{es ? "Solicitar información" : "Request information"}</button>
-        </header>
-        <section><article /><article /><article /></section>
+      <div className="template-full-preview">
+        <TemplateVisual template={template} locale={locale} mode="full" />
+        <section className="template-preview-story">
+          <header><span>01</span><h2>{es ? "Una experiencia completa, no solo una portada." : "A complete experience, not only a hero."}</h2></header>
+          <div>
+            {[es ? "Servicios que se entienden" : "Services people understand", es ? "Trabajo que genera confianza" : "Work that earns trust", es ? "Una acción que convierte" : "One action that converts"].map((item, index) => <article key={item}><small>0{index + 1}</small><h3>{item}</h3><p>{es ? "Cada bloque se personaliza con tu contenido, colores, fotos y objetivo." : "Every block is personalized with your content, colors, photography, and goal."}</p></article>)}
+          </div>
+        </section>
       </div>
     </section>
   );
@@ -222,16 +266,53 @@ export function StartExperience({ initialPlan = "ready-website", initialTemplate
   const [services, setServices] = useState("");
   const [primaryColor, setPrimaryColor] = useState("#17ad77");
   const [secondaryColor, setSecondaryColor] = useState("#071013");
-  const [logoName, setLogoName] = useState("");
-  const [photoNames, setPhotoNames] = useState<string[]>([]);
+  const [logoFile, setLogoFile] = useState<File | null>(null);
+  const [heroFile, setHeroFile] = useState<File | null>(null);
+  const [heroPreview, setHeroPreview] = useState("");
+  const [photoFiles, setPhotoFiles] = useState<File[]>([]);
   const [submitted, setSubmitted] = useState(false);
+  const [submissionStatus, setSubmissionStatus] = useState<"idle" | "submitting" | "error">("idle");
   const steps = es ? ["Sistema", "Industria", "Diseño", "Negocio", "Marca", "Revisión"] : ["System", "Industry", "Design", "Business", "Brand", "Review"];
+  const activeTemplate = templateBySlug(template) ?? startingTemplate;
+  const serviceList = services.split(",").map((item) => item.trim()).filter(Boolean);
+
+  useEffect(() => () => {
+    if (heroPreview) URL.revokeObjectURL(heroPreview);
+  }, [heroPreview]);
+
+  const chooseHeroFile = (file: File | null) => {
+    if (heroPreview) URL.revokeObjectURL(heroPreview);
+    setHeroFile(file);
+    setHeroPreview(file ? URL.createObjectURL(file) : "");
+  };
 
   const submit = async () => {
+    setSubmissionStatus("submitting");
+    const payload = {
+      plan,
+      category,
+      template,
+      business,
+      email,
+      phone,
+      services: serviceList,
+      primaryColor,
+      secondaryColor,
+      logoName: logoFile?.name || "",
+      photoNames: photoFiles.map((file) => file.name),
+      heroImage: activeTemplate.heroImage,
+      heroName: heroFile?.name || "",
+      locale,
+      website: "",
+    };
+    const form = new FormData();
+    form.set("payload", JSON.stringify(payload));
+    if (logoFile) form.set("logo", logoFile);
+    if (heroFile) form.set("hero", heroFile);
+    photoFiles.forEach((file) => form.append("photos", file));
     const response = await fetch("/api/platform/intakes", {
       method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ plan, category, template, business, email, phone, services: services.split(",").map((item) => item.trim()).filter(Boolean), primaryColor, secondaryColor, logoName, photoNames, locale, website: "" }),
+      body: form,
     });
     if (response.ok) {
       const result = await response.json() as { id?: string; demo?: boolean };
@@ -240,27 +321,61 @@ export function StartExperience({ initialPlan = "ready-website", initialTemplate
       } else {
         setSubmitted(true);
       }
+      return;
     }
+    setSubmissionStatus("error");
   };
 
-  if (submitted) return <section className="platform-success section-shell"><ShieldCheck /><span className="eyebrow">{es ? "SOLICITUD RECIBIDA" : "INTAKE RECEIVED"}</span><h1>{es ? "Tu borrador ya tiene dirección." : "Your draft has a direction."}</h1><p>{es ? "SEAINT revisará tu información antes de publicar. Nada se lanza automáticamente sin revisión." : "SEAINT will review your information before publishing. Nothing launches automatically without review."}</p><Link className="button" href="/">{es ? "Volver al inicio" : "Return home"}<ArrowRight /></Link></section>;
+  const downloadCode = async () => {
+    const response = await fetch("/api/platform/site-code", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        template,
+        locale,
+        business: business || (es ? "Tu Empresa" : "Your Company"),
+        email: email || "hello@yourcompany.com",
+        phone,
+        services: serviceList,
+        primaryColor,
+        secondaryColor,
+        heroImage: activeTemplate.heroImage,
+      }),
+    });
+    if (!response.ok) return;
+    const blobUrl = URL.createObjectURL(await response.blob());
+    const anchor = document.createElement("a");
+    anchor.href = blobUrl;
+    anchor.download = `${(business || "website").toLowerCase().replace(/[^a-z0-9]+/g, "-")}.html`;
+    anchor.click();
+    URL.revokeObjectURL(blobUrl);
+  };
+
+  if (submitted) return <section className="platform-success section-shell"><ShieldCheck /><span className="eyebrow">{es ? "SITIO GENERADO · SOLICITUD RECIBIDA" : "WEBSITE GENERATED · INTAKE RECEIVED"}</span><h1>{es ? "Tu sitio ya tiene dirección." : "Your website already has a direction."}</h1><p>{es ? "Tu información y archivos se guardaron de forma privada. SEAINT revisará el borrador antes de publicarlo." : "Your information and files were stored privately. SEAINT will review the draft before it is published."}</p><div className="platform-sales-actions"><button className="button button-ghost" onClick={downloadCode}><Download />{es ? "Descargar código" : "Download code"}</button><Link className="button" href="/">{es ? "Volver al inicio" : "Return home"}<ArrowRight /></Link></div></section>;
 
   return (
     <section className="start-experience section-shell">
       <div className="section-heading"><span className="eyebrow">{es ? "COMIENZA TU SITIO" : "START YOUR WEBSITE"}</span><h1>{es ? "Tu dirección, contenido y sistema en un solo flujo." : "Your direction, content, and system in one flow."}</h1></div>
       <ol className="start-progress">{steps.map((label, index) => <li className={index <= step ? "active" : ""} key={label}><i>{index + 1}</i>{label}</li>)}</ol>
       <div className="start-panel">
-        {step === 0 && <div className="start-options">{(["ready-website", "booking-platform"] as const).map((key) => <button className={plan === key ? "active" : ""} onClick={() => setPlan(key)} key={key}><b>{platformPlans[key].name[locale]}</b><span>{money(platformPlans[key].setup, locale)} + {money(platformPlans[key].monthly, locale)}/{es ? "mes" : "mo"}</span><p>{platformPlans[key].summary[locale]}</p></button>)}</div>}
+        {step === 0 && <div className="start-options">{(["ready-website", "booking-platform"] as const).map((key) => <button className={plan === key ? "active" : ""} onClick={() => setPlan(key)} key={key}>{key === "ready-website" && <small className="start-best-value">{es ? "FORMA MÁS RÁPIDA DE EMPEZAR" : "FASTEST WAY TO START"}</small>}<b>{platformPlans[key].name[locale]}</b><span>{money(platformPlans[key].setup, locale)} + {money(platformPlans[key].monthly, locale)}/{es ? "mes" : "mo"}</span><p>{platformPlans[key].summary[locale]}</p></button>)}</div>}
         {step === 1 && <div className="start-options categories">{(["contractor", "beauty", "restaurant", "professional", "portfolio"] as TemplateCategory[]).map((key) => <button className={category === key ? "active" : ""} onClick={() => { setCategory(key); setTemplate(templateCatalog.find((item) => item.category === key)!.slug); }} key={key}><b>{templateCatalog.find((item) => item.category === key)!.categoryName[locale]}</b><span>{templateCatalog.filter((item) => item.category === key).length} {es ? "direcciones" : "directions"}</span></button>)}</div>}
-        {step === 2 && <div className="start-template-options">{templateCatalog.filter((item) => item.category === category).map((item) => <button key={item.slug} className={template === item.slug ? "active" : ""} onClick={() => setTemplate(item.slug)} style={{ "--preview-bg": item.background, "--preview-accent": item.accent } as React.CSSProperties}><i /><b>{item.name[locale]}</b></button>)}</div>}
+        {step === 2 && <div className="start-template-options">{templateCatalog.filter((item) => item.category === category).map((item) => <button key={item.slug} className={template === item.slug ? "active" : ""} onClick={() => setTemplate(item.slug)}><TemplateVisual template={item} locale={locale} mode="builder" /><b>{item.name[locale]}</b></button>)}</div>}
         {step === 3 && <div className="start-fields"><label>{es ? "Nombre del negocio" : "Business name"}<input value={business} onChange={(event) => setBusiness(event.target.value)} placeholder={es ? "Tu empresa" : "Your Company"} /></label><label>Email<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="owner@company.com" /></label><label>{es ? "Teléfono" : "Phone"}<input value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="(615) 555-0142" /></label><label>{es ? "Servicios (separados por coma)" : "Services (comma separated)"}<textarea value={services} onChange={(event) => setServices(event.target.value)} placeholder={es ? "Remodelación, pintura, techos" : "Remodeling, painting, roofing"} /></label><p><LockKeyhole />{es ? "Tu borrador será privado hasta que SEAINT lo revise y publique." : "Your draft stays private until SEAINT reviews and publishes it."}</p></div>}
-        {step === 4 && <div className="start-brand-layout"><div className="start-fields"><label>{es ? "Color principal" : "Primary color"}<span className="color-input"><input type="color" value={primaryColor} onChange={(event) => setPrimaryColor(event.target.value)} /><input value={primaryColor} onChange={(event) => setPrimaryColor(event.target.value)} /></span></label><label>{es ? "Color secundario" : "Secondary color"}<span className="color-input"><input type="color" value={secondaryColor} onChange={(event) => setSecondaryColor(event.target.value)} /><input value={secondaryColor} onChange={(event) => setSecondaryColor(event.target.value)} /></span></label><label>Logo<input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onChange={(event) => setLogoName(event.target.files?.[0]?.name || "")} /><small>{logoName || (es ? "PNG, JPG, WEBP o SVG" : "PNG, JPG, WEBP, or SVG")}</small></label><label>{es ? "Fotos de proyectos" : "Project photos"}<input type="file" multiple accept="image/png,image/jpeg,image/webp" onChange={(event) => setPhotoNames(Array.from(event.target.files ?? []).slice(0, 15).map((file) => file.name))} /><small>{photoNames.length ? `${photoNames.length} ${es ? "seleccionadas" : "selected"}` : (es ? "Hasta 15 imágenes" : "Up to 15 images")}</small></label></div><div className="start-personal-preview" style={{ "--preview-bg": secondaryColor, "--preview-accent": primaryColor } as React.CSSProperties}><small>{templateCatalog.find((item) => item.slug === template)?.name[locale]}</small><b>{business || (es ? "TU EMPRESA" : "YOUR COMPANY")}</b><h3>{es ? "Trabajo profesional. Una experiencia simple." : "Professional work. A simple experience."}</h3><button>{plan === "booking-platform" ? (es ? "Reservar" : "Book") : (es ? "Cotización" : "Estimate")}</button><span>{services.split(",").filter(Boolean).slice(0, 3).join(" · ") || (es ? "Tus servicios aparecerán aquí" : "Your services appear here")}</span></div></div>}
-        {step === 5 && <div className="start-review"><span><small>{es ? "Sistema" : "System"}</small><b>{platformPlans[plan].name[locale]}</b></span><span><small>{es ? "Diseño" : "Design"}</small><b>{templateCatalog.find((item) => item.slug === template)?.name[locale]}</b></span><span><small>{es ? "Negocio" : "Business"}</small><b>{business || "—"}</b></span><span><small>{es ? "Contenido" : "Content"}</small><b>{services.split(",").filter(Boolean).length} {es ? "servicios" : "services"} · {photoNames.length} {es ? "fotos" : "photos"}</b></span></div>}
+        {step === 4 && <div className="start-brand-layout"><div className="start-fields">
+          <label>{es ? "Color principal" : "Primary color"}<span className="color-input"><input type="color" value={primaryColor} onChange={(event) => setPrimaryColor(event.target.value)} /><input value={primaryColor} onChange={(event) => setPrimaryColor(event.target.value)} /></span></label>
+          <label>{es ? "Color secundario" : "Secondary color"}<span className="color-input"><input type="color" value={secondaryColor} onChange={(event) => setSecondaryColor(event.target.value)} /><input value={secondaryColor} onChange={(event) => setSecondaryColor(event.target.value)} /></span></label>
+          <label>Logo<input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onChange={(event) => setLogoFile(event.target.files?.[0] || null)} /><small>{logoFile?.name || (es ? "PNG, JPG, WEBP o SVG · máximo 8 MB" : "PNG, JPG, WEBP, or SVG · 8 MB max")}</small></label>
+          <fieldset className="hero-photo-field"><legend>{es ? "Foto principal" : "Hero background"}</legend><button type="button" className={!heroFile ? "active" : ""} onClick={() => chooseHeroFile(null)}><ImageIcon /><span><b>{es ? "Usar foto SEAINT" : "Use SEAINT photo"}</b><small>{es ? "Fotografía realista incluida" : "Realistic photography included"}</small></span></button><label className={heroFile ? "active" : ""}><Upload /><span><b>{es ? "Subir mi foto" : "Upload my photo"}</b><small>{heroFile?.name || (es ? "JPG, PNG o WEBP · máximo 8 MB" : "JPG, PNG, or WEBP · 8 MB max")}</small></span><input type="file" accept="image/png,image/jpeg,image/webp" onChange={(event) => chooseHeroFile(event.target.files?.[0] || null)} /></label></fieldset>
+          <label>{es ? "Fotos de proyectos" : "Project photos"}<input type="file" multiple accept="image/png,image/jpeg,image/webp" onChange={(event) => setPhotoFiles(Array.from(event.target.files ?? []).slice(0, 15))} /><small>{photoFiles.length ? `${photoFiles.length} ${es ? "seleccionadas" : "selected"}` : (es ? "Hasta 15 imágenes · 8 MB cada una" : "Up to 15 images · 8 MB each")}</small></label>
+        </div><div className="start-personal-preview"><TemplateVisual template={activeTemplate} locale={locale} mode="builder" business={business} heroImage={heroPreview || activeTemplate.heroImage} accent={primaryColor} /><span>{serviceList.slice(0, 3).join(" · ") || (es ? "Tus servicios aparecerán aquí" : "Your services appear here")}</span></div></div>}
+        {step === 5 && <div className="start-final-review"><TemplateVisual template={activeTemplate} locale={locale} mode="full" business={business} heroImage={heroPreview || activeTemplate.heroImage} accent={primaryColor} /><div className="start-review"><span><small>{es ? "Sistema" : "System"}</small><b>{platformPlans[plan].name[locale]}</b></span><span><small>{es ? "Diseño" : "Design"}</small><b>{activeTemplate.name[locale]}</b></span><span><small>{es ? "Negocio" : "Business"}</small><b>{business || "—"}</b></span><span><small>{es ? "Contenido" : "Content"}</small><b>{serviceList.length} {es ? "servicios" : "services"} · {photoFiles.length} {es ? "fotos" : "photos"}</b></span></div><button type="button" className="button button-ghost start-download-code" onClick={downloadCode}><Download />{es ? "Descargar código generado" : "Download generated code"}</button></div>}
+        {submissionStatus === "error" && <p className="start-error" role="alert">{es ? "No pudimos guardar la solicitud. Revisa los archivos y vuelve a intentar." : "We could not save the intake. Check the files and try again."}</p>}
         <div className="start-actions">
           <button className="button button-ghost" disabled={step === 0} onClick={() => setStep(Math.max(0, step - 1))}><ChevronLeft />{es ? "Atrás" : "Back"}</button>
           {step < 5
             ? <button className="button" disabled={(step === 3 && (!business.trim() || !email.includes("@") || phone.trim().length < 7 || !services.trim()))} onClick={() => setStep(Math.min(5, step + 1))}>{es ? "Continuar" : "Continue"}<ArrowRight /></button>
-            : <button className="button" onClick={submit}>{es ? "Crear solicitud" : "Create intake"}<ArrowRight /></button>}
+            : <button className="button starter-button" disabled={submissionStatus === "submitting"} onClick={submit}>{submissionStatus === "submitting" ? (es ? "Guardando…" : "Saving…") : (plan === "ready-website" ? (es ? "Crear mi sitio por $99" : "Create my $99 website") : (es ? "Crear mi plataforma" : "Create my platform"))}<ArrowRight /></button>}
         </div>
       </div>
     </section>

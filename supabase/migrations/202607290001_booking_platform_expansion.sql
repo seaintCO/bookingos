@@ -456,6 +456,15 @@ values
   ('portfolio-simple','Portfolio Simple','portfolio','simple','{"version":1}')
 on conflict(slug) do update set name=excluded.name,category=excluded.category,tone=excluded.tone,config=excluded.config,active=true;
 
+update public.site_templates
+set config = config || jsonb_build_object(
+  'version', 2,
+  'heroImage', '/templates/' || category || '-hero.webp',
+  'customerHeroUpload', true,
+  'codeExport', true
+)
+where category in ('contractor','beauty','restaurant','professional','portfolio');
+
 insert into public.app_settings(key,value,is_public)
 values
   ('support_addons','{"additionalCorrection":2500,"newSection":4900,"newPage":9900,"templateChange":9900,"rushCorrection":4900}',true),
@@ -464,4 +473,8 @@ on conflict(key) do update set value=excluded.value,is_public=excluded.is_public
 
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
 values ('site-assets','site-assets',true,10485760,array['image/jpeg','image/png','image/webp','image/avif','image/svg+xml'])
+on conflict(id) do nothing;
+
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
+values ('intake-assets','intake-assets',false,8388608,array['image/jpeg','image/png','image/webp','image/svg+xml'])
 on conflict(id) do nothing;

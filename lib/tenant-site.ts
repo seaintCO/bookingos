@@ -19,13 +19,15 @@ export async function loadPublishedTenantSite(hostname: string): Promise<TenantS
   if (!siteId) return null;
   const { data: site } = await admin.from("tenant_sites").select("id,slug,organization_id,status,locale,template_slug,plan_key").eq("id", siteId).eq("status", "published").single();
   if (!site) return null;
-  const [{ data: business }, { data: services }, { data: projects }] = await Promise.all([
+  const [{ data: business }, { data: services }, { data: projects }, { data: version }] = await Promise.all([
     admin.from("business_profiles").select("organization_id,description,phone,email,whatsapp,primary_color,secondary_color,logo_path,domain").eq("organization_id", site.organization_id).maybeSingle(),
     admin.from("services").select("id,name_en,name_es,description_en,description_es").eq("organization_id", site.organization_id).eq("active", true).order("sort_order"),
     admin.from("portfolio_items").select("id,title_en,title_es,storage_path").eq("organization_id", site.organization_id).eq("published", true).order("sort_order").limit(6),
+    admin.from("site_versions").select("snapshot").eq("tenant_site_id", site.id).eq("status", "published").order("version", { ascending: false }).limit(1).maybeSingle(),
   ]);
   const { data: organization } = await admin.from("organizations").select("name").eq("id", site.organization_id).single();
   const locale = site.locale === "es" ? "es" : "en";
+  const snapshot = (version?.snapshot ?? {}) as { heroImage?: string; heroPosition?: string; design?: { heroImage?: string; heroPosition?: string }; serviceAreas?: string[] };
   return {
     id: site.id,
     slug: site.slug,
@@ -41,6 +43,9 @@ export async function loadPublishedTenantSite(hostname: string): Promise<TenantS
       primaryColor: business?.primary_color,
       secondaryColor: business?.secondary_color,
       logoPath: business?.logo_path,
+      heroImage: snapshot.design?.heroImage || snapshot.heroImage,
+      heroPosition: snapshot.design?.heroPosition || snapshot.heroPosition,
+      serviceAreas: snapshot.serviceAreas,
     },
     services: (services ?? []).map((service) => ({
       id: service.id,

@@ -87,7 +87,65 @@ export type TemplateDefinition = {
   categoryName: { en: string; es: string };
   background: string;
   accent: string;
+  heroImage: string;
+  heroPosition: string;
+  headline: { en: string; es: string };
+  subheadline: { en: string; es: string };
+  cta: { en: string; es: string };
   supportsBooking: boolean;
+};
+
+const categoryImages: Record<TemplateCategory, string> = {
+  contractor: "/templates/contractor-hero.webp",
+  beauty: "/templates/beauty-hero.webp",
+  restaurant: "/templates/restaurant-hero.webp",
+  professional: "/templates/professional-hero.webp",
+  portfolio: "/templates/portfolio-hero.webp",
+};
+
+const categoryCopy: Record<TemplateCategory, Pick<TemplateDefinition, "headline" | "subheadline" | "cta">> = {
+  contractor: {
+    headline: { en: "Built right. Presented like it.", es: "Trabajo bien hecho. Presentado a la altura." },
+    subheadline: { en: "Show the work, earn trust, and turn the next visit into an estimate.", es: "Muestra tu trabajo, genera confianza y convierte la próxima visita en una cotización." },
+    cta: { en: "Request an estimate", es: "Solicitar cotización" },
+  },
+  beauty: {
+    headline: { en: "Your best work deserves a beautiful first impression.", es: "Tu mejor trabajo merece una primera impresión impecable." },
+    subheadline: { en: "A polished client experience from discovery to appointment.", es: "Una experiencia pulida desde el descubrimiento hasta la cita." },
+    cta: { en: "Book an appointment", es: "Reservar una cita" },
+  },
+  restaurant: {
+    headline: { en: "A table worth remembering starts here.", es: "Una mesa inolvidable comienza aquí." },
+    subheadline: { en: "Turn atmosphere, craft, and signature dishes into full reservations.", es: "Convierte ambiente, oficio y platillos únicos en reservaciones." },
+    cta: { en: "Reserve a table", es: "Reservar una mesa" },
+  },
+  professional: {
+    headline: { en: "Clarity earns confidence.", es: "La claridad genera confianza." },
+    subheadline: { en: "A composed digital presence for serious expertise and human service.", es: "Una presencia digital precisa para experiencia seria y servicio humano." },
+    cta: { en: "Schedule a consultation", es: "Agendar una consulta" },
+  },
+  portfolio: {
+    headline: { en: "Make the work impossible to overlook.", es: "Haz que tu trabajo sea imposible de ignorar." },
+    subheadline: { en: "An editorial portfolio built around your eye, process, and point of view.", es: "Un portafolio editorial creado alrededor de tu visión, proceso y estilo." },
+    cta: { en: "Start a project", es: "Iniciar un proyecto" },
+  },
+};
+
+const heroPositions: Record<TemplateTone, string> = {
+  bold: "68% center",
+  modern: "72% center",
+  luxury: "64% center",
+  feminine: "73% center",
+  minimal: "68% center",
+  editorial: "76% center",
+  dark: "75% center",
+  colorful: "68% center",
+  upscale: "78% center",
+  corporate: "72% center",
+  clean: "67% center",
+  premium: "78% center",
+  creative: "72% center",
+  simple: "67% center",
 };
 
 export const templateCatalog: TemplateDefinition[] = templateDefinitions.map(
@@ -99,6 +157,9 @@ export const templateCatalog: TemplateDefinition[] = templateDefinitions.map(
     categoryName: categoryNames[category],
     background,
     accent,
+    heroImage: categoryImages[category],
+    heroPosition: heroPositions[tone],
+    ...categoryCopy[category],
     supportsBooking: true,
   }),
 );
