@@ -459,7 +459,7 @@ on conflict(slug) do update set name=excluded.name,category=excluded.category,to
 update public.site_templates
 set config = config || jsonb_build_object(
   'version', 2,
-  'heroImage', '/templates/' || category || '-hero.webp',
+  'heroImage', '/templates/' || category || '-hero.svg',
   'customerHeroUpload', true,
   'codeExport', true
 )

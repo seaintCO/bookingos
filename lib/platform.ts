@@ -96,11 +96,11 @@ export type TemplateDefinition = {
 };
 
 const categoryImages: Record<TemplateCategory, string> = {
-  contractor: "/templates/contractor-hero.webp",
-  beauty: "/templates/beauty-hero.webp",
-  restaurant: "/templates/restaurant-hero.webp",
-  professional: "/templates/professional-hero.webp",
-  portfolio: "/templates/portfolio-hero.webp",
+  contractor: "/templates/contractor-hero.svg",
+  beauty: "/templates/beauty-hero.svg",
+  restaurant: "/templates/restaurant-hero.svg",
+  professional: "/templates/professional-hero.svg",
+  portfolio: "/templates/portfolio-hero.svg",
 };
 
 const categoryCopy: Record<TemplateCategory, Pick<TemplateDefinition, "headline" | "subheadline" | "cta">> = {

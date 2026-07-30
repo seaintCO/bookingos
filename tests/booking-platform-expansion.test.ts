@@ -23,7 +23,7 @@ test("template engine exposes five distinct categories and fifteen variations", 
   assert.equal(new Set(templateCatalog.map((item) => item.slug)).size, 15);
   assert.equal(new Set(templateCatalog.map((item) => item.heroImage)).size, 5);
   for (const template of templateCatalog) {
-    assert.match(template.heroImage, /^\/templates\/.+-hero\.webp$/);
+    assert.match(template.heroImage, /^\/templates\/.+-hero\.svg$/);
     assert.ok(template.headline.en.length > 10);
     assert.ok(template.headline.es.length > 10);
     assert.equal(fs.existsSync(path.join(root, "public", template.heroImage)), true, template.heroImage);
