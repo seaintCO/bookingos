@@ -5,6 +5,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ).replace(/\/$/, "");
   return [
     "",
+    "/apps",
+    "/apps/office",
+    "/apps/sites",
+    "/apps/ialma",
+    "/apps/nocturai",
+    "/apps/voynue",
+    "/industries",
+    "/industries/construction",
+    "/industries/real-estate",
+    "/alma",
+    "/company",
+    "/mobile",
     "/pricing",
     "/templates",
     "/website",

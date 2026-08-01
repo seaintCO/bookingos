@@ -5,12 +5,13 @@ import { Menu, X, MessageCircle, Phone } from "lucide-react";
 import { useState } from "react";
 import { LanguageToggle, useLocale } from "@/components/locale-provider";
 import { BookingLink, bookingLinkProps } from "@/components/ui/premium-cta";
+import { AutnmousShell } from "@/components/autnmous/shell";
 
 export function Brand({showMark=false}:{showMark?:boolean}) {
   return (
-    <Link href="/" className="brand" aria-label="Booking OS home">
+    <Link href="/" className="brand" aria-label="AUTNMOUS home">
       {showMark&&<span className="brand-mark" aria-hidden="true"><i/><i/><i/></span>}
-      <span><b>BOOKING OS</b><small>BY SEAINT INTELLIGENCE</small></span>
+      <span><b>AUTNMOUS</b><small>BY SEAINT INTELLIGENCE</small></span>
     </Link>
   );
 }
@@ -54,5 +55,5 @@ export function MobileDock() {
 }
 
 export function PageShell({ children }: { children: React.ReactNode }) {
-  return <><Header /><main>{children}</main><Footer /></>;
+  return <AutnmousShell className="autnmous-legacy-page">{children}</AutnmousShell>;
 }

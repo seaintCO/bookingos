@@ -13,6 +13,8 @@ import {
 } from "../lib/platform";
 import { recommendPackage } from "../lib/package-recommender";
 
+process.env.TZ = "America/Chicago";
+
 const root = process.cwd();
 
 test("template engine exposes five distinct categories and fifteen variations", () => {
