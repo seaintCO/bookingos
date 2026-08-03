@@ -10,6 +10,7 @@ import {
   CircleDot,
   Clock3,
   FileCheck2,
+  ImageIcon,
   MessageSquareText,
   MoreHorizontal,
   Plus,
@@ -17,7 +18,10 @@ import {
   Search,
   ShieldCheck,
   Sparkles,
+  Upload,
   UsersRound,
+  Video,
+  WandSparkles,
   X,
 } from "lucide-react";
 import { useLocale } from "@/components/locale-provider";
@@ -117,8 +121,47 @@ function IalmaVisual() {
 function NocturaiVisual() {
   const { locale } = useLocale();
   const es = locale === "es";
-  const [qualified, setQualified] = useState(false);
-  return <div className="autnmous-product-screen nocturai-screen"><header><span><i />NOCTURAI · 11:48 PM</span><b>{es ? "FUERA DE HORARIO" : "AFTER HOURS"}</b></header><main><section><small>{es ? "CONSULTA SIMULADA" : "SIMULATED INQUIRY"}</small><h3>{es ? "Necesito una cotización para remodelar mi cocina." : "I need an estimate for a kitchen remodel."}</h3><div><span>SMS</span><span>EN</span><span>{es ? "ÁREA CONFIRMADA" : "AREA MATCHED"}</span></div></section><aside><span><CircleDot />{es ? "FLUJO DE VISTA PREVIA" : "PREVIEW WORKFLOW"}</span>{[es ? "Intención detectada" : "Intent detected", es ? "Detalles recopilados" : "Details collected", es ? "Horario ofrecido" : "Schedule offered"].map((item, index) => <article key={item} className={qualified || index === 0 ? "done" : ""}><Check /><span>{item}</span></article>)}<button type="button" onClick={() => setQualified((value) => !value)}>{qualified ? (es ? "Reiniciar calificación" : "Reset qualification") : (es ? "Ejecutar calificación" : "Run qualification")}<ArrowRight /></button></aside></main></div>;
+  const modes = [
+    { id: "image", icon: ImageIcon, label: es ? "Imagen" : "Image", prompt: es ? "Campaña editorial de joyería en oro, luz de estudio suave, fondo marfil, lujo moderno." : "Editorial gold jewelry campaign, soft studio light, ivory backdrop, modern luxury." },
+    { id: "video", icon: Video, label: "Video", prompt: es ? "Video cinematográfico de 15 segundos con movimiento lento, reflejos plateados y transición de producto." : "15-second cinematic product film with slow motion, silver reflections, and a seamless reveal." },
+    { id: "campaign", icon: WandSparkles, label: es ? "Campaña" : "Campaign", prompt: es ? "Sistema visual completo para lanzamiento: anuncios, contenido social, portada y video corto." : "Complete launch visual system: advertisements, social content, hero image, and short-form video." },
+  ] as const;
+  type CreativeMode = (typeof modes)[number]["id"];
+  const [mode, setMode] = useState<CreativeMode>("image");
+  const [model, setModel] = useState("ALMA AUTO");
+  const [prompt, setPrompt] = useState<string>(modes[0].prompt);
+  const [generated, setGenerated] = useState(false);
+  const [advanced, setAdvanced] = useState(false);
+  const [referenceAdded, setReferenceAdded] = useState(false);
+  const selectMode = (next: CreativeMode) => {
+    const selected = modes.find((item) => item.id === next)!;
+    setMode(next);
+    setPrompt(selected.prompt);
+    setGenerated(false);
+  };
+  const activeMode = modes.find((item) => item.id === mode)!;
+  const ActiveIcon = activeMode.icon;
+  const workflow = es ? ["Dirección interpretada", "Estilo de marca aplicado", "Recursos preparados"] : ["Direction interpreted", "Brand style applied", "Assets prepared"];
+  return (
+    <div className="autnmous-product-screen nocturai-screen">
+      <header><span><i />NOCTURAI · {es ? "ESTUDIO CREATIVO" : "CREATIVE STUDIO"}</span><b>{es ? "ACCESO ANTICIPADO" : "EARLY ACCESS"}</b></header>
+      <main>
+        <section className="nocturai-creator">
+          <small>{es ? "VISTA PREVIA · GENERACIÓN SIMULADA" : "PRODUCT PREVIEW · SIMULATED GENERATION"}</small>
+          <div className="nocturai-mode-tabs" role="tablist" aria-label={es ? "Tipo de creación" : "Creation type"}>{modes.map((item) => { const Icon = item.icon; return <button type="button" role="tab" aria-selected={mode === item.id} className={mode === item.id ? "active" : ""} key={item.id} onClick={() => selectMode(item.id)}><Icon />{item.label}</button>; })}</div>
+          <label><span>{es ? "Describe lo que quieres crear" : "Describe what you want to create"}</span><textarea aria-label={es ? "Instrucción creativa" : "Creative prompt"} value={prompt} onChange={(event) => { setPrompt(event.target.value); setGenerated(false); }} /></label>
+          <button type="button" className={`nocturai-reference ${referenceAdded ? "added" : ""}`} aria-pressed={referenceAdded} onClick={() => { setReferenceAdded((value) => !value); setGenerated(false); }}><Upload /><span><b>{referenceAdded ? (es ? "Referencia de producto agregada" : "Product reference added") : (es ? "Agregar referencias" : "Add references")}</b><small>{es ? "Marca, producto, estilo o persona" : "Brand, product, style, or person"}</small></span><i>{referenceAdded ? (es ? "AGREGADA" : "ADDED") : (es ? "VISTA PREVIA" : "PREVIEW")}</i></button>
+          <div className="nocturai-controls"><div className="nocturai-model"><span><small>{es ? "RUTA DEL MODELO" : "MODEL ROUTE"}</small><b>{model}</b></span><button type="button" aria-expanded={advanced} onClick={() => setAdvanced((value) => !value)}><MoreHorizontal />{es ? "Avanzado" : "Advanced"}</button>{advanced && <div>{["ALMA AUTO", "FAST", "PRO", "MAX"].map((item) => <button type="button" key={item} aria-pressed={model === item} className={model === item ? "active" : ""} onClick={() => { setModel(item); setGenerated(false); }}>{item}</button>)}</div>}</div><button type="button" className="nocturai-generate" onClick={() => setGenerated((value) => !value)}>{generated ? <RotateCcw /> : <Sparkles />}{generated ? (es ? "Reiniciar vista" : "Reset preview") : (es ? "Simular generación" : "Simulate generation")}</button></div>
+        </section>
+        <aside className="nocturai-output">
+          <span><CircleDot />{es ? "SALIDA CREATIVA" : "CREATIVE OUTPUT"}</span>
+          <div className={`nocturai-canvas mode-${mode} ${generated ? "generated" : ""}`}><ActiveIcon /><small>{generated ? `${activeMode.label} · ${model}` : (es ? "ESPERANDO INSTRUCCIÓN" : "AWAITING GENERATION")}</small><strong>{generated ? (es ? "Colección creativa lista para revisar." : "Creative set ready for review.") : (es ? "Tu resultado aparecerá aquí." : "Your result will appear here.")}</strong>{generated && <div aria-hidden="true"><i /><i /><i /></div>}</div>
+          <div className="nocturai-workflow">{workflow.map((item, index) => <article key={item} className={generated ? "done" : index === 0 ? "active" : ""}><Check /><span>{item}</span></article>)}</div>
+          <p>{es ? "Esta demostración no genera, sube ni guarda contenido. La aplicación NOCTURAI conecta proveedores de generación por separado." : "This demonstration does not generate, upload, or save media. The NOCTURAI application connects generation providers separately."}</p>
+        </aside>
+      </main>
+    </div>
+  );
 }
 
 function VoynueVisual() {
