@@ -21,7 +21,7 @@ import { AlmaMark, ProductIcon, ProductStatus, ProductTile } from "@/components/
 import { IalmaTeam } from "@/components/autnmous/ialma-team";
 import { BookingLink } from "@/components/ui/premium-cta";
 import { useLocale } from "@/components/locale-provider";
-import { autnmousApps, type AutnmousAppId } from "@/lib/autnmous-apps";
+import { appActionLabel, appDestination, autnmousApps, type AutnmousAppId } from "@/lib/autnmous-apps";
 
 const coreApps = autnmousApps.filter((app) => ["office", "sites", "ialma", "nocturai", "voynue"].includes(app.id));
 const industryApps = autnmousApps.filter((app) => ["construction", "real-estate"].includes(app.id));
@@ -38,13 +38,13 @@ function CommandCenter() {
   const cycleActivity = () => setActivity((value) => (value + 1) % activities.length);
   return (
     <div className="autnmous-command" style={{ "--product-accent": selected.accent } as React.CSSProperties}>
-      <header><span><i />AUTNMOUS COMMAND CENTER</span><span>LIVE SYSTEM · 09:42</span></header>
+      <header><span><i />AUTNMOUS COMMAND CENTER</span><span>{es ? "VISTA PREVIA · DATOS SIMULADOS" : "PRODUCT PREVIEW · SIMULATED DATA"}</span></header>
       <div className="autnmous-command-body">
         <aside>
-          {coreApps.slice(0, 4).map((app) => <button key={app.id} aria-label={app.name} className={active === app.id ? "active" : ""} onClick={() => setActive(app.id)}><ProductIcon id={app.id}/><span>{app.name.replace("AUTNMOUS ", "")}</span></button>)}
+          {coreApps.slice(0, 4).map((app) => <button type="button" key={app.id} aria-label={app.name} className={active === app.id ? "active" : ""} onClick={() => setActive(app.id)}><ProductIcon id={app.id}/><span>{app.name.replace("AUTNMOUS ", "")}</span></button>)}
         </aside>
         <section className="autnmous-command-main">
-          <div className="autnmous-command-heading"><span><ProductIcon id={selected.id}/></span><div><small>{selected.eyebrow[locale]}</small><b>{selected.name}</b></div><ProductStatus status={selected.status}/></div>
+          <div className="autnmous-command-heading"><span><ProductIcon id={selected.id}/></span><div><small>{selected.eyebrow[locale]}</small><b>{selected.name}</b></div><ProductStatus status={selected.availability}/></div>
           <div className="autnmous-command-metrics">
             <article><small>{es ? "ACTIVIDAD" : "ACTIVITY"}</small><strong>24</strong><span>+8.4%</span></article>
             <article><small>{es ? "TRABAJO ABIERTO" : "OPEN WORK"}</small><strong>12</strong><span>{es ? "4 del equipo" : "4 team members"}</span></article>
@@ -52,7 +52,7 @@ function CommandCenter() {
           </div>
           <div className="autnmous-command-feed">
             <span>{es ? "SEÑAL OPERATIVA" : "OPERATING SIGNAL"}</span>
-            <button onClick={cycleActivity}><span><CircleDot/><b>{activities[activity]}</b><small>ALMA · {es ? "ahora" : "now"}</small></span><ChevronRight/></button>
+            <button type="button" onClick={cycleActivity}><span><CircleDot/><b>{activities[activity]}</b><small>ALMA · {es ? "ahora" : "now"}</small></span><ChevronRight/></button>
             <div className="autnmous-signal-line"><i/><i/><i/><i/><i/></div>
           </div>
         </section>
@@ -61,7 +61,7 @@ function CommandCenter() {
           <small>{es ? "ESTADO DEL ECOSISTEMA" : "ECOSYSTEM STATUS"}</small>
           <strong>{es ? "Operando normalmente" : "Operating normally"}</strong>
           <div><span>Office</span><i/><b>99.9%</b></div><div><span>Sites</span><i/><b>100%</b></div><div><span>ALMA</span><i/><b>{es ? "Activa" : "Active"}</b></div>
-          <button onClick={cycleActivity}><Play/>{es ? "Ejecutar siguiente señal" : "Run next signal"}</button>
+          <button type="button" onClick={cycleActivity}><Play/>{es ? "Ejecutar siguiente señal" : "Run next signal"}</button>
         </aside>
       </div>
     </div>
@@ -77,9 +77,29 @@ function EcosystemMap() {
       <div className="autnmous-ecosystem-map">
         <div className="autnmous-orbit orbit-one"/><div className="autnmous-orbit orbit-two"/>
         <div className="autnmous-map-core"><AlmaMark/><strong>ALMA</strong><small>{es ? "INTELIGENCIA Y ORQUESTACIÓN" : "INTELLIGENCE + ORCHESTRATION"}</small></div>
-        {coreApps.map((app, index) => <Link key={app.id} href={app.href} className={`map-node map-node-${index + 1}`} style={{ "--product-accent": app.accent } as React.CSSProperties}><ProductIcon id={app.id}/><span>{app.name.replace("AUTNMOUS ", "")}</span></Link>)}
+        {coreApps.map((app, index) => <Link key={app.id} href={app.internalHref} className={`map-node map-node-${index + 1}`} style={{ "--product-accent": app.accent } as React.CSSProperties}><ProductIcon id={app.id}/><span>{app.name.replace("AUTNMOUS ", "")}</span></Link>)}
       </div>
       <p className="autnmous-map-caption">{es ? "SEAINT Intelligence desarrolla la infraestructura. ALMA la coordina. AUTNMOUS la convierte en productos operativos." : "SEAINT Intelligence develops the infrastructure. ALMA coordinates it. AUTNMOUS turns it into operating products."}</p>
+    </section>
+  );
+}
+
+function AvailableNow() {
+  const { locale } = useLocale();
+  const es = locale === "es";
+  const booking = autnmousApps.find((app) => app.id === "sites")!;
+  return (
+    <section className="autnmous-available-now autnmous-section" style={{ "--product-accent": booking.accent } as React.CSSProperties}>
+      <div className="available-now-copy">
+        <ProductStatus status={booking.availability} />
+        <span>01 · SEAINT BOOKING</span>
+        <h2>{es ? "Convierte visitantes en prospectos, citas y reseñas reales." : "Turn visitors into leads, appointments, and trusted reviews."}</h2>
+        <p>{es ? "Sitios profesionales, reservas, formularios inteligentes, captación, seguimiento y solicitudes de reseña para pequeños negocios." : "Professional websites, booking, smart intake, lead capture, customer follow-up, and review requests for small businesses."}</p>
+        <div><Link className="autnmous-primary-cta" href="/apps/sites">{es ? "Explorar SEAINT Booking" : "Explore SEAINT Booking"}<ArrowRight /></Link><Link className="autnmous-secondary-cta" href="/start?plan=ready-website">{es ? "Crear mi sitio" : "Build my website"}<ArrowRight /></Link></div>
+      </div>
+      <div className="available-now-flow" aria-label={es ? "Flujo de crecimiento del cliente" : "Customer growth flow"}>
+        {[es ? "Sitio" : "Website", es ? "Prospecto" : "Lead", es ? "Reserva" : "Booking", es ? "Seguimiento" : "Follow-up", es ? "Reseña honesta" : "Honest review"].map((item, index) => <span key={item}><i>{String(index + 1).padStart(2, "0")}</i><b>{item}</b>{index < 4 && <ArrowRight />}</span>)}
+      </div>
     </section>
   );
 }
@@ -91,7 +111,7 @@ function AppsGrid() {
     <section className="autnmous-apps-section autnmous-section">
       <div className="autnmous-section-heading"><span>02 · {es ? "PRODUCTOS MODULARES" : "MODULAR PRODUCTS"}</span><h2>{es ? "Empieza con un sistema. Expande sin reconstruir." : "Start with one system. Expand without rebuilding."}</h2></div>
       <div className="autnmous-product-grid">
-        {coreApps.map((app) => <ProductTile app={app} key={app.id}><Link href={app.href}>{es ? "Explorar" : "Explore"}<ArrowRight/></Link></ProductTile>)}
+        {coreApps.map((app) => <ProductTile app={app} key={app.id}><Link href={appDestination(app)}>{appActionLabel(app, locale)}<ArrowRight/></Link></ProductTile>)}
       </div>
       <Link href="/apps" className="autnmous-inline-link">{es ? "Ver todo el ecosistema" : "View the complete ecosystem"}<ArrowRight/></Link>
     </section>
@@ -129,7 +149,7 @@ function IndustrySystems() {
   return (
     <section className="autnmous-industry-section autnmous-section">
       <div className="autnmous-section-heading"><span>05 · {es ? "SISTEMAS DE INDUSTRIA" : "INDUSTRY SYSTEMS"}</span><h2>{es ? "La plataforma se adapta al trabajo, no al revés." : "The platform adapts to the work—not the other way around."}</h2></div>
-      <div className="autnmous-industry-grid">{industryApps.map((app) => <Link key={app.id} href={app.href} style={{ "--product-accent": app.accent } as React.CSSProperties}><div><ProductIcon id={app.id} size={28}/><ProductStatus status={app.status}/></div><span>{app.eyebrow[locale]}</span><h3>{app.name}</h3><p>{app.summary[locale]}</p><ul>{app.capabilities[locale].slice(0, 3).map((item) => <li key={item}><Check/>{item}</li>)}</ul><b>{es ? "Explorar sistema" : "Explore system"}<ArrowRight/></b></Link>)}</div>
+      <div className="autnmous-industry-grid">{industryApps.map((app) => <Link key={app.id} href={app.internalHref} style={{ "--product-accent": app.accent } as React.CSSProperties}><div><ProductIcon id={app.id} size={28}/><ProductStatus status={app.availability}/></div><span>{app.eyebrow[locale]}</span><h3>{app.name}</h3><p>{app.summary[locale]}</p><ul>{app.capabilities[locale].slice(0, 3).map((item) => <li key={item}><Check/>{item}</li>)}</ul><b>{es ? "Explorar sistema" : "Explore system"}<ArrowRight/></b></Link>)}</div>
     </section>
   );
 }
@@ -139,7 +159,7 @@ function MobileAnnouncement() {
   const es = locale === "es";
   return (
     <section className="autnmous-mobile-section autnmous-section">
-      <div className="autnmous-phone" aria-label={es ? "Vista previa móvil" : "Mobile preview"}><div><span>9:41</span><i/></div><header><b>AUTNMOUS</b><BellRing/></header><main><small>{es ? "BUENOS DÍAS" : "GOOD MORNING"}</small><h3>{es ? "Tu negocio está en movimiento." : "Your business is moving."}</h3><article><span><UsersRound/>4</span><small>{es ? "Nuevos prospectos" : "New leads"}</small></article><article><span><CalendarCheck2/>3</span><small>{es ? "Visitas de hoy" : "Visits today"}</small></article><button><Mic/>{es ? "Preguntar a ALMA" : "Ask ALMA"}</button></main></div>
+      <div className="autnmous-phone" aria-label={es ? "Vista previa móvil" : "Mobile preview"}><div><span>9:41</span><i/></div><header><b>AUTNMOUS</b><BellRing/></header><main><small>{es ? "BUENOS DÍAS" : "GOOD MORNING"}</small><h3>{es ? "Tu negocio está en movimiento." : "Your business is moving."}</h3><article><span><UsersRound/>4</span><small>{es ? "Nuevos prospectos" : "New leads"}</small></article><article><span><CalendarCheck2/>3</span><small>{es ? "Visitas de hoy" : "Visits today"}</small></article><Link href="/apps/ialma" aria-label={es ? "Abrir vista previa de iALMA" : "Open iALMA preview"}><Mic/>{es ? "Preguntar a ALMA" : "Ask ALMA"}</Link></main></div>
       <div><span className="autnmous-kicker">06 · AUTNMOUS MOBILE</span><h2>{es ? "Tu operación, contigo." : "Your operation, with you."}</h2><p>{es ? "Una experiencia móvil para revisar señales, aprobar trabajo y mantener a tu equipo alineado desde cualquier lugar." : "A mobile experience for reviewing signals, approving work, and keeping your team aligned from anywhere."}</p><span className="autnmous-coming-chip"><Smartphone/>{es ? "Próximamente" : "Coming soon"}</span><Link href="/mobile">{es ? "Ver la visión móvil" : "See the mobile vision"}<ArrowRight/></Link></div>
     </section>
   );
@@ -153,14 +173,15 @@ export function AutnmousMarketing() {
       <section className="autnmous-hero autnmous-section">
         <div className="autnmous-hero-glow"/>
         <div className="autnmous-hero-copy">
-          <span className="autnmous-kicker">AUTNMOUS · {es ? "EL ECOSISTEMA AUTÓNOMO DE NEGOCIOS" : "THE AUTONOMOUS BUSINESS ECOSYSTEM"}</span>
-          <h1>{es ? <>Control en el centro.<br/><em>Inteligencia en cada sistema.</em></> : <>Control at the center.<br/><em>Intelligence in every system.</em></>}</h1>
-          <p>{es ? "Un ecosistema modular de sitios, reservas, operaciones y sistemas inteligentes—desarrollado por SEAINT Intelligence y coordinado por ALMA." : "A modular ecosystem for websites, booking, operations, and intelligent systems—developed by SEAINT Intelligence and coordinated by ALMA."}</p>
-          <div><BookingLink className="autnmous-primary-cta">{es ? "Agendar una demo" : "Book a demo"}</BookingLink><Link className="autnmous-secondary-cta" href="/apps">{es ? "Explorar productos" : "Explore products"}<ArrowRight/></Link></div>
+          <span className="autnmous-kicker">AUTNMOUS · {es ? "EL ECOSISTEMA CONECTADO DE NEGOCIOS" : "THE CONNECTED BUSINESS ECOSYSTEM"}</span>
+          <h1>{es ? <>Un ecosistema.<br/><em>Cada sistema con un trabajo claro.</em></> : <>One ecosystem.<br/><em>Every system with a clear job.</em></>}</h1>
+          <p>{es ? "Construye el recorrido de tus clientes, opera tu negocio y conecta sistemas inteligentes desde un ecosistema modular—desarrollado por SEAINT Intelligence y coordinado por ALMA." : "Build your customer journey, operate your business, and connect intelligent systems through one modular ecosystem—developed by SEAINT Intelligence and powered by ALMA."}</p>
+          <div><Link className="autnmous-primary-cta" href="/apps">{es ? "Explorar el ecosistema" : "Explore the ecosystem"}<ArrowRight /></Link><Link className="autnmous-secondary-cta" href="/apps/sites">{es ? "Empezar con SEAINT Booking" : "Start with SEAINT Booking"}<ArrowRight/></Link></div>
           <small><ShieldCheck/>{es ? "Diseñado para control humano, expansión modular y claridad operativa." : "Designed for human control, modular expansion, and operational clarity."}</small>
         </div>
         <CommandCenter/>
       </section>
+      <AvailableNow/>
       <EcosystemMap/>
       <AppsGrid/>
       <WorkflowVision/>

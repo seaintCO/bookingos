@@ -49,7 +49,7 @@ export function ProductTile({ app, children }: { app: AutnmousApp; children?: Re
   return (
     <article className={`autnmous-product-tile product-${app.id}`} style={{ "--product-accent": app.accent } as CSSProperties}>
       <div className="autnmous-product-icon"><ProductIcon id={app.id} /></div>
-      <ProductStatus status={app.status} />
+      <ProductStatus status={app.availability} />
       <span className="autnmous-product-eyebrow">{app.eyebrow[locale]}</span>
       <h3>{app.name}</h3>
       <p>{app.summary[locale]}</p>
@@ -61,4 +61,3 @@ export function ProductTile({ app, children }: { app: AutnmousApp; children?: Re
 export function AlmaMark({ label = "ALMA" }: { label?: string }) {
   return <span className="alma-mark"><Command size={15} /><b>{label}</b><i /><Bot size={14} /></span>;
 }
-

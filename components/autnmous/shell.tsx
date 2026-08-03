@@ -40,7 +40,7 @@ export function AutnmousHeader() {
                 <Link href="/apps">{es ? "Ver todos los productos" : "View all products"}<ArrowRight /></Link>
               </div>
               <div className="autnmous-mega-grid">
-                {productApps.map((app) => <Link href={app.href} key={app.id} style={{ "--product-accent": app.accent } as React.CSSProperties}><ProductIcon id={app.id}/><span><b>{app.name}</b><small>{app.summary[locale]}</small></span><ProductStatus status={app.status}/></Link>)}
+                {productApps.map((app) => <Link href={app.internalHref} key={app.id} style={{ "--product-accent": app.accent } as React.CSSProperties}><ProductIcon id={app.id}/><span><b>{app.name}</b><small>{app.summary[locale]}</small></span><ProductStatus status={app.availability}/></Link>)}
               </div>
             </div>
           </div>
@@ -53,7 +53,7 @@ export function AutnmousHeader() {
                 <Link href="/industries">{es ? "Explorar industrias" : "Explore industries"}<ArrowRight /></Link>
               </div>
               <div className="autnmous-mega-grid">
-                {industryApps.map((app) => <Link href={app.href} key={app.id} style={{ "--product-accent": app.accent } as React.CSSProperties}><ProductIcon id={app.id}/><span><b>{app.name}</b><small>{app.summary[locale]}</small></span><ProductStatus status={app.status}/></Link>)}
+                {industryApps.map((app) => <Link href={app.internalHref} key={app.id} style={{ "--product-accent": app.accent } as React.CSSProperties}><ProductIcon id={app.id}/><span><b>{app.name}</b><small>{app.summary[locale]}</small></span><ProductStatus status={app.availability}/></Link>)}
               </div>
             </div>
           </div>
@@ -63,14 +63,14 @@ export function AutnmousHeader() {
           <LanguageToggle />
           <BookingLink className="autnmous-demo-button" ariaLabel={es ? "Agendar demo" : "Book a demo"}>{es ? "Agendar demo" : "Book a demo"}</BookingLink>
         </div>
-        <div className="autnmous-mobile-actions"><LanguageToggle /><button className="autnmous-menu-button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-label={es ? "Abrir menú" : "Open menu"}>{open ? <X /> : <Menu />}</button></div>
+        <div className="autnmous-mobile-actions"><LanguageToggle /><button type="button" className="autnmous-menu-button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-label={es ? "Abrir menú" : "Open menu"}>{open ? <X /> : <Menu />}</button></div>
       </div>
       {open && (
         <div className="autnmous-mobile-menu">
-          <button onClick={() => setMobilePanel(mobilePanel === "products" ? null : "products")}>{es ? "Productos" : "Products"}<ChevronDown /></button>
-          {mobilePanel === "products" && <div>{productApps.map((app) => <Link onClick={closeMenu} key={app.id} href={app.href}><ProductIcon id={app.id}/><span>{app.name}</span></Link>)}</div>}
-          <button onClick={() => setMobilePanel(mobilePanel === "industries" ? null : "industries")}>{es ? "Industrias" : "Industries"}<ChevronDown /></button>
-          {mobilePanel === "industries" && <div>{industryApps.map((app) => <Link onClick={closeMenu} key={app.id} href={app.href}><ProductIcon id={app.id}/><span>{app.name}</span></Link>)}</div>}
+          <button type="button" onClick={() => setMobilePanel(mobilePanel === "products" ? null : "products")}>{es ? "Productos" : "Products"}<ChevronDown /></button>
+          {mobilePanel === "products" && <div>{productApps.map((app) => <Link onClick={closeMenu} key={app.id} href={app.internalHref}><ProductIcon id={app.id}/><span>{app.name}</span></Link>)}</div>}
+          <button type="button" onClick={() => setMobilePanel(mobilePanel === "industries" ? null : "industries")}>{es ? "Industrias" : "Industries"}<ChevronDown /></button>
+          {mobilePanel === "industries" && <div>{industryApps.map((app) => <Link onClick={closeMenu} key={app.id} href={app.internalHref}><ProductIcon id={app.id}/><span>{app.name}</span></Link>)}</div>}
           {links.map((item) => <Link onClick={closeMenu} key={item.href} href={item.href}>{item.label}</Link>)}
           <BookingLink className="autnmous-demo-button">{es ? "Agendar demo" : "Book a demo"}</BookingLink>
         </div>
@@ -86,8 +86,8 @@ export function AutnmousFooter() {
     <footer className="autnmous-footer">
       <div className="autnmous-footer-top">
         <div><AutnmousBrand/><p>{es ? "Un ecosistema modular para operar, vender y crecer con inteligencia." : "A modular ecosystem for operating, selling, and growing with intelligence."}</p></div>
-        <div><b>{es ? "Productos" : "Products"}</b>{productApps.map((app) => <Link key={app.id} href={app.href}>{app.name.replace("AUTNMOUS ", "")}</Link>)}</div>
-        <div><b>{es ? "Industrias" : "Industries"}</b>{industryApps.map((app) => <Link key={app.id} href={app.href}>{app.name.replace("AUTNMOUS ", "")}</Link>)}<Link href="/mobile">Mobile</Link></div>
+        <div><b>{es ? "Productos" : "Products"}</b>{productApps.map((app) => <Link key={app.id} href={app.internalHref}>{app.name.replace("AUTNMOUS ", "")}</Link>)}</div>
+        <div><b>{es ? "Industrias" : "Industries"}</b>{industryApps.map((app) => <Link key={app.id} href={app.internalHref}>{app.name.replace("AUTNMOUS ", "")}</Link>)}<Link href="/mobile">Mobile</Link></div>
         <div><b>{es ? "Empresa" : "Company"}</b><Link href="/alma">ALMA</Link><Link href="/company">SEAINT Intelligence</Link><Link href="/privacy">{es ? "Privacidad" : "Privacy"}</Link><Link href="/terms">{es ? "Términos" : "Terms"}</Link></div>
       </div>
       <div className="autnmous-footer-bottom"><span>© 2026 AUTNMOUS</span><span>{es ? "Desarrollado por SEAINT Intelligence · Orquestado por ALMA" : "Developed by SEAINT Intelligence · Orchestrated by ALMA"}</span></div>

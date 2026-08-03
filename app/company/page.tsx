@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import { CompanyPage } from "@/components/autnmous/content-pages";
 import { AutnmousShell } from "@/components/autnmous/shell";
-export const metadata:Metadata={title:"Company",description:"SEAINT Intelligence develops AUTNMOUS and the ALMA intelligence architecture."};
+import { createPageMetadata } from "@/lib/app-url";
+export const metadata=createPageMetadata({title:"SEAINT Intelligence",description:"SEAINT Intelligence develops ALMA, which powers and coordinates the connected AUTNMOUS product ecosystem.",path:"/company"});
 export default function Page(){return <AutnmousShell><CompanyPage/></AutnmousShell>}

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
   CalendarCheck,
@@ -15,6 +15,7 @@ import {
   LayoutTemplate,
   LockKeyhole,
   MonitorSmartphone,
+  RefreshCw,
   ShieldCheck,
   Sparkles,
   TicketCheck,
@@ -32,6 +33,8 @@ import {
   type TemplateDefinition,
 } from "@/lib/platform";
 import { BookingLink } from "@/components/ui/premium-cta";
+import { validateIntakeInput } from "@/lib/intake-validation";
+import { IntakeSubmissionError, submitWebsiteIntake } from "@/lib/intake-client";
 
 function money(value: number | null, locale: PlatformLocale) {
   if (value === null) return locale === "es" ? "Precio personalizado" : "Custom pricing";
@@ -290,6 +293,9 @@ export function StartExperience({ initialPlan = "ready-website", initialTemplate
   const [photoFiles, setPhotoFiles] = useState<File[]>([]);
   const [submitted, setSubmitted] = useState(false);
   const [submissionStatus, setSubmissionStatus] = useState<"idle" | "submitting" | "error">("idle");
+  const [submissionMessage, setSubmissionMessage] = useState("");
+  const [validationErrors, setValidationErrors] = useState<string[]>([]);
+  const idempotencyKey = useRef("");
   const steps = es ? ["Sistema", "Industria", "Diseño", "Negocio", "Marca", "Revisión"] : ["System", "Industry", "Design", "Business", "Brand", "Review"];
   const activeTemplate = templateBySlug(template) ?? startingTemplate;
   const serviceList = services.split(",").map((item) => item.trim()).filter(Boolean);
@@ -298,6 +304,10 @@ export function StartExperience({ initialPlan = "ready-website", initialTemplate
     if (heroPreview) URL.revokeObjectURL(heroPreview);
   }, [heroPreview]);
 
+  useEffect(() => {
+    if (!idempotencyKey.current) idempotencyKey.current = globalThis.crypto.randomUUID();
+  }, []);
+
   const chooseHeroFile = (file: File | null) => {
     if (heroPreview) URL.revokeObjectURL(heroPreview);
     setHeroFile(file);
@@ -305,7 +315,21 @@ export function StartExperience({ initialPlan = "ready-website", initialTemplate
   };
 
   const submit = async () => {
+    if (submissionStatus === "submitting") return;
+    const errors = validateIntakeInput({ business, email, phone, services: serviceList, logo: logoFile, hero: heroFile, photos: photoFiles }, locale);
+    setValidationErrors(errors);
+    if (errors.length) {
+      setSubmissionStatus("error");
+      setSubmissionMessage(es ? "Corrige los campos indicados antes de continuar." : "Correct the items below before continuing.");
+      return;
+    }
     setSubmissionStatus("submitting");
+    setSubmissionMessage("");
+    if (!idempotencyKey.current) {
+      setSubmissionStatus("error");
+      setSubmissionMessage(es ? "La protección de reintento todavía se está preparando. Intenta de nuevo." : "Retry protection is still preparing. Please try again.");
+      return;
+    }
     const payload = {
       plan,
       category,
@@ -328,20 +352,21 @@ export function StartExperience({ initialPlan = "ready-website", initialTemplate
     if (logoFile) form.set("logo", logoFile);
     if (heroFile) form.set("hero", heroFile);
     photoFiles.forEach((file) => form.append("photos", file));
-    const response = await fetch("/api/platform/intakes", {
-      method: "POST",
-      body: form,
-    });
-    if (response.ok) {
-      const result = await response.json() as { id?: string; demo?: boolean };
+    try {
+      const result = await submitWebsiteIntake(form, idempotencyKey.current);
+      setSubmissionStatus("idle");
       if (result.id) {
         window.location.assign(`/checkout/${plan}?intakeId=${encodeURIComponent(result.id)}`);
-      } else {
-        setSubmitted(true);
+        return;
       }
-      return;
+      setSubmitted(true);
+    } catch (error) {
+      const timedOut = error instanceof IntakeSubmissionError && error.timedOut;
+      setSubmissionStatus("error");
+      setSubmissionMessage(timedOut
+        ? (es ? "La conexión tardó demasiado. Tus datos siguen aquí; vuelve a intentar." : "The connection timed out. Your details are still here; try again.")
+        : (error instanceof Error ? error.message : (es ? "No pudimos guardar la solicitud." : "We could not save the intake.")));
     }
-    setSubmissionStatus("error");
   };
 
   const downloadCode = async () => {
@@ -383,12 +408,12 @@ export function StartExperience({ initialPlan = "ready-website", initialTemplate
         {step === 4 && <div className="start-brand-layout"><div className="start-fields">
           <label>{es ? "Color principal" : "Primary color"}<span className="color-input"><input type="color" value={primaryColor} onChange={(event) => setPrimaryColor(event.target.value)} /><input value={primaryColor} onChange={(event) => setPrimaryColor(event.target.value)} /></span></label>
           <label>{es ? "Color secundario" : "Secondary color"}<span className="color-input"><input type="color" value={secondaryColor} onChange={(event) => setSecondaryColor(event.target.value)} /><input value={secondaryColor} onChange={(event) => setSecondaryColor(event.target.value)} /></span></label>
-          <label>Logo<input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onChange={(event) => setLogoFile(event.target.files?.[0] || null)} /><small>{logoFile?.name || (es ? "PNG, JPG, WEBP o SVG · máximo 8 MB" : "PNG, JPG, WEBP, or SVG · 8 MB max")}</small></label>
+          <label>Logo<input type="file" accept="image/png,image/jpeg,image/webp" onChange={(event) => setLogoFile(event.target.files?.[0] || null)} /><small>{logoFile?.name || (es ? "PNG, JPG o WEBP · máximo 8 MB" : "PNG, JPG, or WEBP · 8 MB max")}</small></label>
           <fieldset className="hero-photo-field"><legend>{es ? "Foto principal" : "Hero background"}</legend><button type="button" className={!heroFile ? "active" : ""} onClick={() => chooseHeroFile(null)}><ImageIcon /><span><b>{es ? "Usar foto SEAINT" : "Use SEAINT photo"}</b><small>{es ? "Fotografía realista incluida" : "Realistic photography included"}</small></span></button><label className={heroFile ? "active" : ""}><Upload /><span><b>{es ? "Subir mi foto" : "Upload my photo"}</b><small>{heroFile?.name || (es ? "JPG, PNG o WEBP · máximo 8 MB" : "JPG, PNG, or WEBP · 8 MB max")}</small></span><input type="file" accept="image/png,image/jpeg,image/webp" onChange={(event) => chooseHeroFile(event.target.files?.[0] || null)} /></label></fieldset>
           <label>{es ? "Fotos de proyectos" : "Project photos"}<input type="file" multiple accept="image/png,image/jpeg,image/webp" onChange={(event) => setPhotoFiles(Array.from(event.target.files ?? []).slice(0, 15))} /><small>{photoFiles.length ? `${photoFiles.length} ${es ? "seleccionadas" : "selected"}` : (es ? "Hasta 15 imágenes · 8 MB cada una" : "Up to 15 images · 8 MB each")}</small></label>
         </div><div className="start-personal-preview"><TemplateVisual template={activeTemplate} locale={locale} mode="builder" business={business} heroImage={heroPreview || activeTemplate.heroImage} accent={primaryColor} /><span>{serviceList.slice(0, 3).join(" · ") || (es ? "Tus servicios aparecerán aquí" : "Your services appear here")}</span></div></div>}
         {step === 5 && <div className="start-final-review"><TemplateVisual template={activeTemplate} locale={locale} mode="full" business={business} heroImage={heroPreview || activeTemplate.heroImage} accent={primaryColor} /><div className="start-review"><span><small>{es ? "Sistema" : "System"}</small><b>{platformPlans[plan].name[locale]}</b></span><span><small>{es ? "Diseño" : "Design"}</small><b>{activeTemplate.name[locale]}</b></span><span><small>{es ? "Negocio" : "Business"}</small><b>{business || "—"}</b></span><span><small>{es ? "Contenido" : "Content"}</small><b>{serviceList.length} {es ? "servicios" : "services"} · {photoFiles.length} {es ? "fotos" : "photos"}</b></span></div><button type="button" className="button button-ghost start-download-code" onClick={downloadCode}><Download />{es ? "Descargar código generado" : "Download generated code"}</button></div>}
-        {submissionStatus === "error" && <p className="start-error" role="alert">{es ? "No pudimos guardar la solicitud. Revisa los archivos y vuelve a intentar." : "We could not save the intake. Check the files and try again."}</p>}
+        {submissionStatus === "error" && <div className="start-error" role="alert"><p>{submissionMessage || (es ? "No pudimos guardar la solicitud." : "We could not save the intake.")}</p>{validationErrors.length > 0 && <ul>{validationErrors.map((message) => <li key={message}>{message}</li>)}</ul>}{step === 5 && validationErrors.length === 0 && <button type="button" onClick={submit}><RefreshCw />{es ? "Volver a intentar" : "Try again"}</button>}</div>}
         <div className="start-actions">
           <button className="button button-ghost" disabled={step === 0} onClick={() => setStep(Math.max(0, step - 1))}><ChevronLeft />{es ? "Atrás" : "Back"}</button>
           {step < 5

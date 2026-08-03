@@ -42,6 +42,7 @@ export function IalmaTeam({ compact = false }: { compact?: boolean }) {
   const { locale } = useLocale();
   const es = locale === "es";
   const [activeId, setActiveId] = useState<(typeof specialists)[number]["id"]>("growth");
+  const [signalOpen, setSignalOpen] = useState(false);
   const active = specialists.find((specialist) => specialist.id === activeId)!;
 
   return (
@@ -71,7 +72,7 @@ export function IalmaTeam({ compact = false }: { compact?: boolean }) {
                 role="tab"
                 aria-selected={activeId === specialist.id}
                 className={activeId === specialist.id ? "active" : ""}
-                onClick={() => setActiveId(specialist.id)}
+                onClick={() => { setActiveId(specialist.id); setSignalOpen(false); }}
               >
                 <img src={specialist.image} alt="" width={42} height={42} />
                 <span><b>{specialist.name}</b><small>{specialist.role[locale]}</small></span>
@@ -84,10 +85,11 @@ export function IalmaTeam({ compact = false }: { compact?: boolean }) {
           <ul>
             {active.capabilities[locale].map((capability) => <li key={capability}><Check />{capability}</li>)}
           </ul>
-          <button type="button" className="ialma-team-signal">
+          <button type="button" className="ialma-team-signal" aria-expanded={signalOpen} onClick={() => setSignalOpen((value) => !value)}>
             <span><MessageSquareText /><b>{active.signal[locale]}</b><small>{es ? "Preparado para revisión humana" : "Prepared for human review"}</small></span>
             <ArrowRight />
           </button>
+          {signalOpen && <div className="ialma-signal-detail" role="status"><ShieldCheck /><span><b>{es ? "Vista previa preparada" : "Preview prepared"}</b><small>{es ? "iALMA muestra el contexto y espera aprobación. No se envió ningún mensaje ni se cambió ningún registro." : "iALMA shows the context and waits for approval. No message was sent and no record was changed."}</small></span><button type="button" onClick={() => setSignalOpen(false)}>{es ? "Restablecer" : "Reset"}</button></div>}
           <p><ShieldCheck />{es ? "Interfaces de IA, no empleados humanos. Las acciones importantes requieren aprobación." : "AI interfaces, not human employees. Important actions require approval."}</p>
         </div>
       </div>

@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import { AppsIndex } from "@/components/autnmous/content-pages";
 import { AutnmousShell } from "@/components/autnmous/shell";
-export const metadata: Metadata = { title: "Products", description: "Explore the modular AUTNMOUS business ecosystem." };
+import { createPageMetadata } from "@/lib/app-url";
+export const metadata = createPageMetadata({ title: "AUTNMOUS products", description: "Explore SEAINT Booking, Office, iALMA, NOCTURAI, VOYNUE, and connected industry systems with clear availability.", path: "/apps" });
 export default function Page(){return <AutnmousShell><AppsIndex/></AutnmousShell>}

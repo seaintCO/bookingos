@@ -19,8 +19,8 @@ export const platformPlans = {
       es: "Un sitio profesional para tu negocio de servicios, sin un editor complicado.",
     },
     features: {
-      en: ["Four-section one-page website", "Professional template and mobile optimization", "Call, text, book, and email actions", "Contact and booking-request form", "English and Spanish", "SEAINT subdomain or custom domain", "One small correction each month", "Hosting, SSL, and maintenance"],
-      es: ["Sitio de una página con cuatro secciones", "Plantilla profesional y optimización móvil", "Acciones para llamar, enviar texto, reservar y escribir", "Formulario de contacto y solicitud de reserva", "Inglés y español", "Subdominio SEAINT o dominio propio", "Una corrección pequeña al mes", "Hosting, SSL y mantenimiento"],
+      en: ["Four-section one-page website", "Professional template and mobile optimization", "Custom branding, services, and portfolio", "Call, text, email, WhatsApp, and booking-request actions", "English and Spanish", "SEAINT subdomain or custom-domain support", "One small correction each billing period", "Hosting, SSL, and maintenance"],
+      es: ["Sitio de una página con cuatro secciones", "Plantilla profesional y optimización móvil", "Marca, servicios y portafolio personalizados", "Llamadas, texto, email, WhatsApp y solicitudes de reserva", "Inglés y español", "Subdominio SEAINT o soporte para dominio propio", "Una corrección pequeña por periodo de facturación", "Hosting, SSL y mantenimiento"],
     },
   },
   "booking-platform": {
@@ -29,12 +29,12 @@ export const platformPlans = {
     monthly: 99,
     name: { en: "Booking Platform", es: "Plataforma de Reservas" },
     summary: {
-      en: "A complete multi-page website, booking engine, customer records, and operational dashboard.",
-      es: "Sitio completo, motor de reservas, registros de clientes y panel operativo.",
+      en: "A connected customer-growth platform for booking, qualified leads, follow-up, and review growth.",
+      es: "Una plataforma conectada para reservas, prospectos calificados, seguimiento y crecimiento de reseñas.",
     },
     features: {
-      en: ["Everything in Ready Website", "Multi-page business website", "Service and staff scheduling", "Intake questions", "Reschedule and cancellation", "Operations dashboard", "Customer and booking history", "Analytics and CSV export"],
-      es: ["Todo lo incluido en Sitio Listo", "Sitio empresarial de varias páginas", "Agenda por servicio y empleado", "Preguntas de ingreso", "Reprogramación y cancelación", "Panel operativo", "Historial de clientes y reservas", "Analítica y exportación CSV"],
+      en: ["Everything in Ready Website", "Multi-page business website", "Service and staff scheduling", "Industry-specific smart intake forms", "Confirmations, reminders, rescheduling, and cancellation", "Lead dashboard and customer records", "Booking and appointment history", "Review-request generator and QR readiness", "Review-request tracking and polite follow-up", "Reporting and CSV export"],
+      es: ["Todo lo incluido en Sitio Listo", "Sitio empresarial de varias páginas", "Agenda por servicio y empleado", "Formularios inteligentes por industria", "Confirmaciones, recordatorios, reprogramación y cancelación", "Panel de prospectos y registros de clientes", "Historial de reservas y citas", "Generador de solicitudes de reseñas y QR", "Seguimiento de solicitudes y recordatorios respetuosos", "Reportes y exportación CSV"],
     },
   },
   enterprise: {
@@ -43,12 +43,12 @@ export const platformPlans = {
     monthly: null,
     name: { en: "Enterprise", es: "Empresarial" },
     summary: {
-      en: "Custom software, portals, automations, AI systems, payments, and multi-location operations.",
-      es: "Software, portales, automatizaciones, sistemas de IA, pagos y operaciones multiubicación.",
+      en: "Advanced CRM, custom portals, automations, ALMA workflows, and multi-location operations.",
+      es: "CRM avanzado, portales personalizados, automatizaciones, flujos de ALMA y operaciones multiubicación.",
     },
     features: {
-      en: ["Custom websites and software", "CRM and customer portals", "AI reception and messaging", "Estimates, invoices, and payments", "Phone and external integrations", "Multi-location operations", "Custom dashboards and reporting", "Dedicated qualification and scope"],
-      es: ["Sitios y software personalizados", "CRM y portales de clientes", "Recepción y mensajes con IA", "Cotizaciones, facturas y pagos", "Telefonía e integraciones", "Operaciones multiubicación", "Paneles y reportes personalizados", "Calificación y alcance dedicado"],
+      en: ["Advanced CRM and customer portals", "Multiple locations and teams", "Advanced automations and ALMA workflows", "NOCTURAI response integration", "Estimates, invoices, and payments", "Custom portals and integrations", "Custom dashboards and reporting", "Dedicated qualification and scope"],
+      es: ["CRM avanzado y portales de clientes", "Múltiples ubicaciones y equipos", "Automatizaciones avanzadas y flujos de ALMA", "Integración de respuesta NOCTURAI", "Cotizaciones, facturas y pagos", "Portales e integraciones personalizadas", "Paneles y reportes personalizados", "Calificación y alcance dedicado"],
     },
   },
 } as const;

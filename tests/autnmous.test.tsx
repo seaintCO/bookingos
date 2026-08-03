@@ -7,7 +7,6 @@ import { act, create, type ReactTestInstance } from "react-test-renderer";
 import { AutnmousMarketing } from "../components/autnmous-marketing";
 import { LocaleProvider } from "../components/locale-provider";
 import { appDestination, autnmousApps, autnmousStatusCopy } from "../lib/autnmous-apps";
-import { siteConfig } from "../lib/site-config";
 
 const root = process.cwd();
 const textOf = (node: ReactTestInstance): string => node.children.map((child) => typeof child === "string" ? child : textOf(child)).join("");
@@ -24,21 +23,21 @@ Object.assign(globalThis, {
 
 test("AUTNMOUS registry publishes the truthful product hierarchy and access states", () => {
   assert.deepEqual(autnmousApps.map((app) => app.id), ["office", "sites", "ialma", "nocturai", "voynue", "construction", "real-estate"]);
-  assert.equal(autnmousApps.find((app) => app.id === "office")?.status, "private-access");
-  assert.equal(autnmousApps.find((app) => app.id === "sites")?.status, "available");
-  assert.equal(autnmousApps.find((app) => app.id === "ialma")?.status, "private-preview");
-  assert.equal(autnmousApps.find((app) => app.id === "nocturai")?.status, "early-access");
-  assert.equal(autnmousApps.find((app) => app.id === "voynue")?.status, "coming-soon");
-  assert.equal(autnmousApps.find((app) => app.id === "construction")?.status, "enterprise-pilot");
-  assert.equal(autnmousStatusCopy.available.es, "Disponible");
+  assert.equal(autnmousApps.find((app) => app.id === "office")?.availability, "private-access");
+  assert.equal(autnmousApps.find((app) => app.id === "sites")?.availability, "available");
+  assert.equal(autnmousApps.find((app) => app.id === "ialma")?.availability, "private-preview");
+  assert.equal(autnmousApps.find((app) => app.id === "nocturai")?.availability, "early-access");
+  assert.equal(autnmousApps.find((app) => app.id === "voynue")?.availability, "coming-soon");
+  assert.equal(autnmousApps.find((app) => app.id === "construction")?.availability, "enterprise-pilot");
+  assert.equal(autnmousStatusCopy.available.es, "Disponible ahora");
   for (const app of autnmousApps) {
     assert.ok(app.headline.en.length > 20);
     assert.ok(app.headline.es.length > 20);
     assert.ok(app.capabilities.en.length >= 5);
     assert.ok(app.capabilities.es.length >= 5);
-    assert.notEqual(app.href, "#");
+    assert.notEqual(app.internalHref, "#");
     assert.notEqual(appDestination(app), "#");
-    if (!app.externalUrl) assert.equal(appDestination(app), siteConfig.bookingUrl);
+    if (!app.externalUrl) assert.equal(appDestination(app), app.internalHref);
   }
 });
 
@@ -65,8 +64,8 @@ test("marketing identity, responsive layer, sitemap, and product URL configurati
   const css = fs.readFileSync(path.join(root, "app/globals.css"), "utf8");
   const env = fs.readFileSync(path.join(root, ".env.example"), "utf8");
   const sitemap = fs.readFileSync(path.join(root, "app/sitemap.ts"), "utf8");
-  assert.match(home, /Control at the center/);
-  assert.match(home, /Intelligence in every system/);
+  assert.match(home, /One ecosystem/);
+  assert.match(home, /Every system with a clear job/);
   assert.match(productUi, /THE AUTONOMOUS BUSINESS ECOSYSTEM/);
   assert.match(shell, /SEAINT Intelligence/);
   assert.match(shell, /Orchestrated by ALMA/);
@@ -77,7 +76,7 @@ test("marketing identity, responsive layer, sitemap, and product URL configurati
   assert.match(ialmaTeam, /ialma-female\.webp/);
   assert.match(ialmaTeam, /ialma-male\.webp/);
   assert.match(ialmaTeam, /AI interfaces, not human employees/);
-  for (const key of ["OFFICE", "STUDIO", "SITES", "IALMA", "VOYNUE", "CONSTRUCTION", "REAL_ESTATE"]) assert.match(env, new RegExp(`NEXT_PUBLIC_AUTNMOUS_${key}_URL=`));
+  for (const key of ["OFFICE", "STUDIO", "SITES", "ALMA", "IALMA", "NOCTURAI", "VOYNUE", "CONSTRUCTION", "REAL_ESTATE"]) assert.match(env, new RegExp(`NEXT_PUBLIC_AUTNMOUS_${key}_URL=`));
   for (const route of ["/apps/office", "/apps/sites", "/apps/ialma", "/apps/nocturai", "/apps/voynue", "/industries/construction", "/industries/real-estate", "/alma", "/company", "/mobile"]) assert.match(sitemap, new RegExp(route.replaceAll("/", "\\/")));
 });
 
@@ -86,10 +85,10 @@ test("homepage command center and iALMA explanation remain interactive and bilin
   await act(() => { tree = create(<LocaleProvider initialLocale="en"><AutnmousMarketing/></LocaleProvider>); });
   assert.match(textOf(tree.root), /AUTNMOUS COMMAND CENTER/);
   assert.match(textOf(tree.root), /Operating normally/);
-  const siteButton = tree.root.findAllByType("button").find((node) => textOf(node).includes("Sites"));
+  const siteButton = tree.root.findAllByType("button").find((node) => textOf(node).includes("SEAINT Booking"));
   assert.ok(siteButton);
   await act(() => siteButton.props.onClick());
-  assert.match(textOf(tree.root), /AUTNMOUS Sites & Booking/);
+  assert.match(textOf(tree.root), /SEAINT Booking/);
   const workflowButton = tree.root.findAllByType("button").find((node) => textOf(node).includes("Run next signal"));
   assert.ok(workflowButton);
   await act(() => workflowButton.props.onClick());
