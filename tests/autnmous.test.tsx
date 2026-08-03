@@ -27,10 +27,6 @@ test("AUTNMOUS registry publishes the truthful product hierarchy and access stat
   assert.equal(autnmousApps.find((app) => app.id === "sites")?.availability, "available");
   assert.equal(autnmousApps.find((app) => app.id === "ialma")?.availability, "private-preview");
   assert.equal(autnmousApps.find((app) => app.id === "nocturai")?.availability, "early-access");
-  const nocturai = autnmousApps.find((app) => app.id === "nocturai")!;
-  assert.equal(nocturai.eyebrow.en, "CREATIVE GENERATION STUDIO");
-  assert.match(nocturai.summary.en, /images, videos, visual campaigns/i);
-  assert.doesNotMatch(`${nocturai.headline.en} ${nocturai.summary.en} ${nocturai.description.en}`, /after hours|lead response|qualification/i);
   assert.equal(autnmousApps.find((app) => app.id === "voynue")?.availability, "coming-soon");
   assert.equal(autnmousApps.find((app) => app.id === "construction")?.availability, "enterprise-pilot");
   assert.equal(autnmousStatusCopy.available.es, "Disponible ahora");

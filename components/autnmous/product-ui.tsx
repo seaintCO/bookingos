@@ -7,8 +7,8 @@ import {
   Command,
   Hammer,
   LayoutDashboard,
+  MoonStar,
   Sparkles,
-  WandSparkles,
   type LucideIcon,
 } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
@@ -19,7 +19,7 @@ const iconMap: Record<AutnmousAppId, LucideIcon> = {
   office: LayoutDashboard,
   sites: CalendarRange,
   ialma: Sparkles,
-  nocturai: WandSparkles,
+  nocturai: MoonStar,
   voynue: Building2,
   construction: Hammer,
   "real-estate": Building2,

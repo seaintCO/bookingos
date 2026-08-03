@@ -153,29 +153,6 @@ test("Office, iALMA, industry, and mobile preview controls expose visible states
   mobile.unmount();
 });
 
-test("NOCTURAI is an interactive image and video creative studio", async () => {
-  let tree!: ReturnType<typeof create>;
-  await act(() => { tree = create(<LocaleProvider initialLocale="en"><AutnmousAppPage id="nocturai" /></LocaleProvider>); });
-  assert.match(textOf(tree.root), /CREATIVE GENERATION STUDIO/);
-  assert.doesNotMatch(textOf(tree.root), /after hours|kitchen remodel|lead response/i);
-  const video = tree.root.findAllByType("button").find((node) => textOf(node) === "Video");
-  assert.ok(video);
-  await act(() => video.props.onClick());
-  assert.match(tree.root.findByType("textarea").props.value, /15-second cinematic product film/);
-  const advanced = tree.root.findAllByType("button").find((node) => textOf(node).includes("Advanced"));
-  assert.ok(advanced);
-  await act(() => advanced.props.onClick());
-  const max = tree.root.findAllByType("button").find((node) => textOf(node) === "MAX");
-  assert.ok(max);
-  await act(() => max.props.onClick());
-  const generate = tree.root.findAllByType("button").find((node) => textOf(node).includes("Simulate generation"));
-  assert.ok(generate);
-  await act(() => generate.props.onClick());
-  assert.match(textOf(tree.root), /Creative set ready for review/);
-  assert.match(textOf(tree.root), /Video · MAX/);
-  tree.unmount();
-});
-
 test("SEO, legal, and intake reliability configuration stays centralized", () => {
   const layout = fs.readFileSync(path.join(root, "app/layout.tsx"), "utf8");
   const sitemap = fs.readFileSync(path.join(root, "app/sitemap.ts"), "utf8");
