@@ -47,8 +47,8 @@ export const platformPlans = {
       es: "CRM avanzado, portales personalizados, automatizaciones, flujos de ALMA y operaciones multiubicación.",
     },
     features: {
-      en: ["Advanced CRM and customer portals", "Multiple locations and teams", "Advanced automations and ALMA workflows", "NOCTURAI response integration", "Estimates, invoices, and payments", "Custom portals and integrations", "Custom dashboards and reporting", "Dedicated qualification and scope"],
-      es: ["CRM avanzado y portales de clientes", "Múltiples ubicaciones y equipos", "Automatizaciones avanzadas y flujos de ALMA", "Integración de respuesta NOCTURAI", "Cotizaciones, facturas y pagos", "Portales e integraciones personalizadas", "Paneles y reportes personalizados", "Calificación y alcance dedicado"],
+      en: ["Advanced CRM and customer portals", "Multiple locations and teams", "Advanced automations and ALMA workflows", "NOCTURAI creative-production integration", "Estimates, invoices, and payments", "Custom portals and integrations", "Custom dashboards and reporting", "Dedicated qualification and scope"],
+      es: ["CRM avanzado y portales de clientes", "Múltiples ubicaciones y equipos", "Automatizaciones avanzadas y flujos de ALMA", "Integración de producción creativa NOCTURAI", "Cotizaciones, facturas y pagos", "Portales e integraciones personalizadas", "Paneles y reportes personalizados", "Calificación y alcance dedicado"],
     },
   },
 } as const;

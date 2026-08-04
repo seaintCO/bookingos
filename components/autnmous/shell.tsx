@@ -22,6 +22,7 @@ export function AutnmousHeader() {
 
   const links = [
     { label: "ALMA", href: "/alma" },
+    { label: es ? "Eventos" : "Events", href: "/events" },
     { label: es ? "Precios" : "Pricing", href: "/pricing" },
     { label: es ? "Empresa" : "Company", href: "/company" },
   ];
@@ -88,7 +89,7 @@ export function AutnmousFooter() {
         <div><AutnmousBrand/><p>{es ? "Un ecosistema modular para operar, vender y crecer con inteligencia." : "A modular ecosystem for operating, selling, and growing with intelligence."}</p></div>
         <div><b>{es ? "Productos" : "Products"}</b>{productApps.map((app) => <Link key={app.id} href={app.internalHref}>{app.name.replace("AUTNMOUS ", "")}</Link>)}</div>
         <div><b>{es ? "Industrias" : "Industries"}</b>{industryApps.map((app) => <Link key={app.id} href={app.internalHref}>{app.name.replace("AUTNMOUS ", "")}</Link>)}<Link href="/mobile">Mobile</Link></div>
-        <div><b>{es ? "Empresa" : "Company"}</b><Link href="/alma">ALMA</Link><Link href="/company">SEAINT Intelligence</Link><Link href="/privacy">{es ? "Privacidad" : "Privacy"}</Link><Link href="/terms">{es ? "Términos" : "Terms"}</Link></div>
+        <div><b>{es ? "Empresa" : "Company"}</b><Link href="/events">{es ? "Talleres y eventos" : "Workshops & events"}</Link><Link href="/alma">ALMA</Link><Link href="/company">SEAINT Intelligence</Link><Link href="/privacy">{es ? "Privacidad" : "Privacy"}</Link><Link href="/terms">{es ? "Términos" : "Terms"}</Link></div>
       </div>
       <div className="autnmous-footer-bottom"><span>© 2026 AUTNMOUS</span><span>{es ? "Desarrollado por SEAINT Intelligence · Orquestado por ALMA" : "Developed by SEAINT Intelligence · Orchestrated by ALMA"}</span></div>
     </footer>

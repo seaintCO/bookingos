@@ -22,6 +22,7 @@ import { IalmaTeam } from "@/components/autnmous/ialma-team";
 import { BookingLink } from "@/components/ui/premium-cta";
 import { useLocale } from "@/components/locale-provider";
 import { appActionLabel, appDestination, autnmousApps, type AutnmousAppId } from "@/lib/autnmous-apps";
+import { autnmousEvents } from "@/lib/autnmous-events";
 
 const coreApps = autnmousApps.filter((app) => ["office", "sites", "ialma", "nocturai", "voynue"].includes(app.id));
 const industryApps = autnmousApps.filter((app) => ["construction", "real-estate"].includes(app.id));
@@ -165,6 +166,25 @@ function MobileAnnouncement() {
   );
 }
 
+function EventsSpotlight() {
+  const { locale } = useLocale();
+  const es = locale === "es";
+  return (
+    <section className="home-events autnmous-section">
+      <div className="home-events-copy">
+        <span className="autnmous-kicker">07 · {es ? "PRÓXIMOS TALLERES" : "UPCOMING WORKSHOPS"}</span>
+        <small>{es ? "DIRIGIDOS POR NUESTROS DESARROLLADORES Y FUNDADORES" : "LED BY OUR DEVELOPERS AND FOUNDERS"}</small>
+        <h2>{es ? "Aprende con las personas que están construyendo AUTNMOUS." : "Learn with the people building AUTNMOUS."}</h2>
+        <p>{es ? "Dos sesiones pequeñas y prácticas: descubre cómo funciona el trabajo agéntico el 15 de agosto y construye tu propio asistente de IA el 22 de agosto. Solo 20 personas por experiencia." : "Two small, practical sessions: understand agentic work on August 15 and build your own AI assistant on August 22. Only 20 people per experience."}</p>
+        <Link href="/events" className="autnmous-primary-cta">{es ? "Ver talleres y eventos" : "View workshops and events"}<ArrowRight /></Link>
+      </div>
+      <div className="home-events-list">
+        {autnmousEvents.map((event) => <Link href={`/events#${event.id}`} key={event.id}><span>{event.date[locale].replace(", 2026", "")}</span><strong>{event.title[locale]}</strong><small>{event.priceLabel[locale]} · {event.capacity} {es ? "personas máximo" : "people maximum"}</small><ArrowRight /></Link>)}
+      </div>
+    </section>
+  );
+}
+
 export function AutnmousMarketing() {
   const { locale } = useLocale();
   const es = locale === "es";
@@ -188,7 +208,8 @@ export function AutnmousMarketing() {
       <IalmaDemo/>
       <IndustrySystems/>
       <MobileAnnouncement/>
-      <section className="autnmous-final-cta autnmous-section"><span>07 · {es ? "CONSTRUYE TU ECOSISTEMA" : "BUILD YOUR ECOSYSTEM"}</span><h2>{es ? "Empieza con lo que necesitas. Conecta lo que sigue." : "Start with what you need. Connect what comes next."}</h2><p>{es ? "Cuéntanos cómo opera tu empresa y te mostraremos el sistema correcto para comenzar." : "Tell us how your business operates and we will show you the right system to start with."}</p><div><BookingLink className="autnmous-primary-cta">{es ? "Agendar una demo" : "Book a demo"}</BookingLink><Link href="/pricing" className="autnmous-secondary-cta">{es ? "Ver precios" : "View pricing"}<ArrowRight/></Link></div></section>
+      <EventsSpotlight/>
+      <section className="autnmous-final-cta autnmous-section"><span>08 · {es ? "CONSTRUYE TU ECOSISTEMA" : "BUILD YOUR ECOSYSTEM"}</span><h2>{es ? "Empieza con lo que necesitas. Conecta lo que sigue." : "Start with what you need. Connect what comes next."}</h2><p>{es ? "Cuéntanos cómo opera tu empresa y te mostraremos el sistema correcto para comenzar." : "Tell us how your business operates and we will show you the right system to start with."}</p><div><BookingLink className="autnmous-primary-cta">{es ? "Agendar una demo" : "Book a demo"}</BookingLink><Link href="/pricing" className="autnmous-secondary-cta">{es ? "Ver precios" : "View pricing"}<ArrowRight/></Link></div></section>
     </>
   );
 }

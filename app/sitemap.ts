@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/industries/real-estate",
     "/alma",
     "/company",
+    "/events",
     "/mobile",
     "/pricing",
     "/templates",
